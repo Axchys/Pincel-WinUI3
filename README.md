@@ -1,200 +1,276 @@
+<div align="center">
+
 # 🖌️ Pincel
 
-**Designer visual de XAML para WinUI 3, com a interface do Blend for Visual Studio.**
+### O designer visual de XAML que o WinUI 3 nunca teve.
 
-O Pincel abre soluções e projetos WinUI 3 e deixa você montar as telas (`.xaml`) arrastando, desenhando e mexendo nas propriedades, ou escrevendo o XAML direto num editor de código com IntelliSense. Os dois lados ficam sincronizados o tempo todo.
+Arraste, alinhe, anime e gere telas com IA — direto nos `.xaml` do seu projeto, com o código e o design sempre sincronizados.
 
-Feito em **C# + WinUI 3** (Windows App SDK 2.5.1, .NET 8), com tema escuro no estilo do Visual Studio 2026. O editor de código é o **Monaco** (o mesmo do VS Code), rodando local dentro de um WebView2.
+<br>
 
-> Versão atual: **0.2.2** · Plataforma: **Windows 10 (1809+) / Windows 11** · Arquiteturas: **x64 e ARM64**
+![Versão](https://img.shields.io/badge/vers%C3%A3o-0.3.4-6E56CF?style=for-the-badge)
+![.NET](https://img.shields.io/badge/.NET-10_LTS-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
+![WinUI](https://img.shields.io/badge/WinUI-3-0078D4?style=for-the-badge&logo=windows11&logoColor=white)
+![Windows App SDK](https://img.shields.io/badge/Windows_App_SDK-2.7.2-0F6CBD?style=for-the-badge)
+![Licença](https://img.shields.io/badge/licen%C3%A7a-uso_pessoal_%C2%B7_n%C3%A3o_comercial-B42318?style=for-the-badge)
 
----
+<br>
 
-## Índice
+[**Recursos**](#-recursos) · [**Começar**](#-começar-em-3-passos) · [**Assistente de IA**](#-assistente-de-ia) · [**Arquitetura**](#-arquitetura) · [**Licença**](#-licença) · [**Autor**](#-autor)
 
-- [Por que o Pincel](#por-que-o-pincel)
-- [Recursos](#recursos)
-- [Requisitos](#requisitos)
-- [Como rodar](#como-rodar)
-- [Abrindo projetos](#abrindo-projetos)
-- [A interface](#a-interface)
-- [Designer](#designer)
-- [Editor de código](#editor-de-código)
-- [Galeria de exemplos](#galeria-de-exemplos)
-- [Atalhos](#atalhos)
-- [Desempenho e robustez](#desempenho-e-robustez)
-- [Privacidade e rede](#privacidade-e-rede)
-- [Estrutura do repositório](#estrutura-do-repositório)
-- [Testes](#testes)
-- [Solução de problemas](#solução-de-problemas)
-- [Licenças de terceiros](#licenças-de-terceiros)
+</div>
 
 ---
 
-## Por que o Pincel
+## ✨ Por que o Pincel existe
 
-Desenhar telas de WinUI 3 hoje exige abrir o Visual Studio inteiro. O Pincel é um app leve, só pro design: abre o seu projeto, mostra as telas renderizadas de verdade com os controles do WinUI, e salva direto nos seus arquivos `.xaml`. Compilar e rodar o projeto também funciona, usando o `dotnet` do seu computador.
+Quem desenvolve para **WinUI 3** escreve XAML às cegas: o Visual Studio não oferece um designer visual de arrastar e soltar para projetos WinUI 3 — só ferramentas que funcionam com o app já rodando.
 
-## Recursos
+O **Pincel** preenche essa lacuna. É um designer completo, feito em **C# com WinUI 3**, que abre a sua solução, renderiza as telas de verdade e deixa você editar no **artboard** ou no **código** — os dois lados sempre em sincronia. Por cima disso, traz um **consultor de design em tempo real**, uma **biblioteca de layouts prontos** e um **assistente de IA** que roda com modelos locais ou na nuvem.
 
-- **Designer visual** com artboard, alças, mover, redimensionar e desenhar controles.
-- **Editor XAML (Monaco)** com IntelliSense feito a partir dos tipos reais do WinUI.
-- **Sincronização nos dois sentidos** entre o texto e o designer.
-- **Estados visuais** com gravação: escolha um estado, mexa nas propriedades e vira `Setter` no `VisualState`.
-- **Linha do tempo** de animações: crie um `Storyboard`, mova a agulha e vira quadro-chave.
-- **Trilhos do Grid** para criar colunas e linhas clicando, com proporções em estrela como no Blend.
-- **Recursos do `App.xaml`** do seu projeto entram no preview (estilos, cores, `ResourceDictionary` mesclados).
-- **Gerenciador de Soluções**, painel de **Ativos**, **Lista de Erros** e **Saída**.
-- **Git integrado**: branch, alterações, buscar, puxar e enviar.
-- **Compilar e iniciar** o projeto direto do Pincel.
-- **Galeria** com 278 exemplos de XAML prontos para inserir.
-- Interface toda em **português do Brasil**.
+> O visual do Pincel é **inspirado** nas ferramentas clássicas de design de XAML para Windows — painéis encaixados, artboard central, tema escuro —, para que quem já trabalhou com elas se sinta em casa desde o primeiro minuto. Toda a interface, os ícones e o código do Pincel foram desenvolvidos de forma independente.
 
-## Requisitos
+<br>
 
-| Item | Versão |
-| --- | --- |
-| Sistema | Windows 10 1809 (build 17763) ou mais novo; Windows 11 recomendado |
-| Visual Studio | 2022 ou 2026, com a carga de trabalho **Desenvolvimento de aplicativos do Windows / WinUI** |
-| SDK do .NET | 8.0 ou mais novo |
-| WebView2 Runtime | Já vem no Windows 11. Sem ele, o Pincel abre um editor de texto simples no lugar e avisa |
-| Git | Opcional, só para o painel de Git |
+## 🚀 Recursos
 
-## A interface
+<table>
+<tr>
+<td width="50%" valign="top">
 
-Segue o layout do Blend:
+### 🎨 Designer visual
+Artboard com o XAML renderizado de verdade: mover, redimensionar, desenhar controles, **seleção múltipla**, alinhar e igualar tamanhos, **trilhos do Grid** com proporções em estrela, **recursos do `App.xaml`** aplicados no preview e **`AdaptiveTrigger`** reagindo ao tamanho do artboard.
 
-- **Barra de título:** logo, menus (*Arquivo, Editar, Exibir, Git, Projeto, Compilar, Depurar, Teste, Analisar, Ferramentas, Extensões, Janela, Ajuda*), caixa **Pesquisar (Ctrl+Q)** que acha qualquer comando ou arquivo da solução.
-- **Barra de ferramentas:** novo item, Debug / Any CPU, **▶ Iniciar** (compila e roda), iniciar sem depurar, parar, abrir a pasta da solução.
-- **Esquerda, em cima:** *Gerenciador de Soluções*, com abas **Ativos** e **Estados**. Tem busca e menu de contexto (adicionar Página, UserControl, Janela, Dicionário, Classe; renomear; excluir; compilar).
-- **Esquerda, embaixo:** *Objetos e Linha do Tempo* (em arquivos C#, vira *Estrutura de Tópicos do Documento*).
-- **Centro:** abas de documento, régua, trilha de navegação, artboard com moldura de janela, barra do designer (zoom, grade, ajustar à grade, fundo xadrez, linhas de ajuste, tema, tamanho) e abas **Design ⇅ XAML** com divisão horizontal ou vertical.
-- **Direita:** *Propriedades* e *Alterações do Git*.
-- **Embaixo:** *Lista de Erros* e *Saída*, e a barra de status com branch do Git e Ln/Car, SPC, CRLF, UTF-8.
+</td>
+<td width="50%" valign="top">
 
-## Designer
+### ⌨️ Editor de código de verdade
+**Monaco** (o motor do VS Code), rodando 100% local. **IntelliSense de XAML** gerado a partir dos tipos reais do WinUI, erros sublinhados na hora, formatação, dobras e navegação em arquivos C#. Seleção sincronizada nos dois sentidos com o designer.
 
-- Ferramentas: seleção, seleção direta, mão, zoom, pincel, caneta, retângulo, elipse, Border, Grid, StackPanel, TextBlock e Button.
-- **Seleção múltipla** (Ctrl/Shift+clique ou retângulo), alinhar, igualar tamanho e mover em grupo.
-- **Agrupar em Grid** (Ctrl+G) e desagrupar (Ctrl+Shift+G).
-- **AdaptiveTrigger** reage ao tamanho do artboard, não ao da janela do Pincel.
-- **Gravação de estado** com moldura vermelha "gravação ativada".
-- **Linha do tempo:** arraste quadros-chave, toque, pare, vá pro começo ou pro fim.
+</td>
+</tr>
+<tr>
+<td valign="top">
 
-## Editor de código
+### 🧭 Consultor de design em tempo real
+Analisa a tela a cada mudança — **alinhamento, espaçamento na grade de 4 px, hierarquia, contraste WCAG, acessibilidade e responsividade** — e marca os pontos com indicadores coloridos. Nunca altera nada sozinho: quando há correção pronta, é um clique (com Ctrl+Z).
 
-- Cores do VS escuro para XAML, C#, JSON, XML, Markdown e outras.
-- **IntelliSense de XAML:** elementos, propriedades, eventos, valores de enum, cores, propriedades anexadas (`Grid.Row`), `{ThemeResource ...}`. Fecha a tag sozinho e coloca `""` depois do `=`.
-- Erros de XML sublinhados na hora e também na Lista de Erros.
-- Dobrar regiões, formatar documento, localizar/substituir em português.
-- **Clicar no texto seleciona o elemento** no artboard, e **selecionar no artboard seleciona a tag** no texto. O designer só envia o trecho que mudou, então cursor e desfazer do editor não se perdem.
-- Arquivos `.cs`: navegação em 3 listas (projeto, classe, membro) e estrutura de tópicos. **F7** alterna entre código e designer.
+</td>
+<td valign="top">
 
-## Galeria de exemplos
+### 🎯 Sugestão de posição ao vivo
+Enquanto você arrasta ou desenha um elemento, uma sombra mostra **o melhor lugar para ele** e o porquê: campo embaixo de campo, ação principal no fim do formulário, título no topo, pesquisa no cabeçalho.
 
-O painel **Ativos › Galeria** traz 278 trechos de XAML organizados em 18 grupos (Coleções, Entrada básica, Menus e barras, Texto, Movimento, Navegação, Layout, Estilos e outros). Os exemplos vêm do [WinUI 3 Gallery](https://github.com/microsoft/WinUI-Gallery) (licença MIT).
+</td>
+</tr>
+<tr>
+<td valign="top">
 
-## Atalhos
+### 📚 Biblioteca de layouts
+**16 telas prontas em 8 categorias** — dashboards, login, CRM, planos SaaS, onboarding, administração, kanban, agenda, landing pages — com prévia ao vivo e **componentes próprios** salvos da seleção. Tudo com controles nativos: funciona no claro, escuro e alto contraste.
 
-**Ferramentas**
+</td>
+<td valign="top">
 
-| Tecla | Ferramenta |
-| --- | --- |
-| `V` | Seleção |
-| `A` | Seleção direta |
-| `H` | Mão |
-| `Z` | Zoom |
-| `M` | Retângulo |
-| `L` | Elipse |
-| `B` | Border |
-| `G` | Grid |
-| `K` | StackPanel |
-| `T` | Texto |
-| `U` | Botão |
-| `P` | Caneta |
+### 🎬 Estados e animação
+**Gravação de estado** (mexeu na propriedade, virou `Setter` no `VisualState`), **linha do tempo** com quadros-chave arrastáveis, Storyboards tocando no artboard e prévia das `VisualTransitions`.
 
-**Geral**
+</td>
+</tr>
+<tr>
+<td valign="top">
 
-| Atalho | Ação |
-| --- | --- |
-| `Ctrl+N` | Nova página |
-| `Ctrl+O` / `Ctrl+Shift+O` | Abrir arquivo / projeto ou solução |
-| `Ctrl+S` / `Ctrl+Shift+S` | Salvar / salvar tudo |
-| `Ctrl+F4` | Fechar documento |
-| `Ctrl+Z` / `Ctrl+Y` | Desfazer / refazer |
-| `Ctrl+X` `Ctrl+C` `Ctrl+V` | Recortar, copiar, colar |
-| `Ctrl+D` | Duplicar |
-| `Del` | Excluir |
-| `Esc` | Seleciona o pai |
-| `Ctrl+A` | Selecionar tudo |
-| Setas | Movem 1 px (com `Shift`, 10 px) |
-| `Ctrl+Shift+B` | Compilar |
-| `F5` / `Ctrl+F5` / `Shift+F5` | Iniciar / iniciar sem depurar / parar |
-| `Ctrl+Q` | Pesquisar |
-| `F4` | Propriedades |
-| `Ctrl+Alt+L` | Gerenciador de Soluções |
-| `F7` | Código / designer |
-| `Ctrl+Tab` | Próximo documento |
-| `F1` | Lista completa de atalhos |
+### 🕘 Histórico visual
+Toda mudança grande gera uma versão. Compare a versão escolhida com a atual **lado a lado** e restaure com um clique.
 
-## Desempenho e robustez
+</td>
+<td valign="top">
 
-- Preview agrupado: várias mudanças seguidas viram um carregamento só, e XAML igual não recarrega.
-- Adornos atualizados só quando algo mexe.
-- Raiz do projeto e recursos do `App.xaml` em cache (lidos de novo só quando o arquivo muda).
-- Desfazer guarda só a diferença do texto (até 1000 passos, com limite de memória).
-- Tipos do WinUI carregados em segundo plano na abertura.
-- A seleção segue o elemento pela posição no texto, então editar o XAML não pula a seleção.
-- Salvar preserva o fim de linha original (CRLF não vira LF).
-- Se o processo do editor cair, ele reinicia e reabre os documentos sozinho.
-- Erros vão para `%LOCALAPPDATA%\Pincel\pincel.log` e para a janela *Saída*.
+### 🛠️ Ambiente completo
+Gerenciador de Soluções, **compilar e rodar** (`dotnet build`), Lista de Erros com erros do compilador de XAML, janela Saída, **alterações do Git** e pesquisa global de comandos e arquivos (**Ctrl+Q**).
 
-## Privacidade e rede
+</td>
+</tr>
+</table>
 
-O Pincel só usa a rede quando **você** manda: compilar/rodar (`dotnet build` pode restaurar pacotes do NuGet) e comandos de Git com remoto (buscar, puxar, enviar).
+<br>
 
-O editor, o IntelliSense e o preview são **100% locais**: as páginas do editor vêm da pasta `Assets/Editor` e qualquer outro endereço é bloqueado. O `dotnet` roda com telemetria desativada.
+## ⚡ Começar em 3 passos
 
-## Estrutura do repositório
+> **Requisitos:** Windows 10 1809+ (recomendado Windows 11) · Visual Studio 2026 com a carga de trabalho **Desenvolvimento de aplicativos WinUI** · SDK do **.NET 10** · Microsoft Edge **WebView2 Runtime** (já vem no Windows 11).
 
+```text
+1. Abra  Pincel.sln  no Visual Studio 2026
+2. Selecione  Debug · x64  e o projeto de inicialização  Pincel
+3. Pressione  F5
 ```
-Pincel/
-├── Pincel.sln
+
+Na primeira execução o NuGet baixa o Windows App SDK. O app roda "solto", sem MSIX.
+
+Também dá para abrir direto pela linha de comando:
+
+```powershell
+Pincel.exe MeuApp.sln
+Pincel.exe Tela.xaml
+Pincel.exe C:\pasta\do\projeto
+```
+
+> 💡 Se o WebView2 não estiver disponível, o Pincel troca automaticamente para um editor de texto simples e avisa — nada de tela travada em "Carregando…".
+
+<br>
+
+## 🤖 Assistente de IA
+
+Painel **Assistente** (`Ctrl+Alt+I`): **gerar tela por descrição**, melhorar a seleção, gerar estilos e animações, revisar UX e acessibilidade, documentar a tela e propor a arquitetura **MVVM**. O resultado aparece com prévia e pode ser aberto como página nova, substituir a tela, entrar na seleção ou ir para os recursos.
+
+| Tipo | Provedores | Privacidade |
+|---|---|---|
+| **Local** | Ollama · LM Studio · Foundry Local · qualquer servidor compatível com a API da OpenAI | Nada sai do computador |
+| **Nuvem** | OpenAI · Azure OpenAI · Anthropic · Google Gemini · DeepSeek · OpenRouter · APIs compatíveis | Chave cifrada pelo Windows (DPAPI) |
+
+<details>
+<summary><b>Modelos locais sugeridos (1B a 14B)</b></summary>
+
+<br>
+
+| Porte | Modelos |
+|---|---|
+| **1B** | `qwen2.5-coder:1.5b` · `llama3.2:1b` · `gemma3:1b` |
+| **3B** | `qwen2.5-coder:3b` · `phi4-mini` |
+| **7B** | `qwen2.5-coder:7b` |
+| **14B** | `qwen2.5-coder:14b` · `phi4` |
+
+</details>
+
+<details>
+<summary><b>Como a IA sabe o que fazer — base de conhecimento e memória</b></summary>
+
+<br>
+
+**Base de conhecimento embutida.** Regras de XAML válido no WinUI 3, grade de 4 px, rampa de tipos, recursos de tema, contraste, acessibilidade, padrões de formulários, login, dashboards, navegação, responsividade, animações, MVVM e onde posicionar cada elemento. A cada pedido, uma busca por relevância escolhe só os trechos úteis, e **o tamanho do modelo decide quanto entra**: um modelo 1B recebe instruções curtas e ~2 KB de contexto; um modelo de nuvem, ~30 KB.
+
+**Memória compactada por projeto.** As conversas não são guardadas. Depois de cada resposta, um processo em segundo plano resume o que importa em tópicos (preferências, decisões, fatos do projeto, telas geradas), junta repetições e descarta o menos relevante. Dá para ver e apagar tudo na aba **Memória**.
+
+**Sem modelo configurado**, "Gerar tela" escolhe o layout mais próximo da biblioteca e "Revisar UX" usa o consultor — o Pincel continua útil offline e sem IA.
+
+</details>
+
+<br>
+
+## 🔒 Privacidade por padrão
+
+O Pincel **não acessa a internet sozinho**. A rede só é usada quando você pede:
+
+- **Compilar/rodar** — o `dotnet build` pode restaurar pacotes do NuGet;
+- **Git** com remoto — buscar, puxar, enviar;
+- **Assistente com API externa** — envia a sua descrição, o XAML da tela/seleção e a memória do projeto.
+
+Editor, IntelliSense, preview e consultor são **100% locais**. O editor carrega apenas arquivos da própria pasta do Pincel; qualquer outro endereço é bloqueado.
+
+<br>
+
+## ⌨️ Atalhos
+
+<details>
+<summary><b>Ver todos os atalhos</b></summary>
+
+<br>
+
+| Ferramentas | |
+|---|---|
+| `V` seleção · `A` seleção direta · `H` mão · `Z` zoom | `M` retângulo · `L` elipse · `B` Border · `G` Grid |
+| `K` StackPanel · `T` texto · `U` botão · `P` caneta | |
+
+| Arquivo e edição | |
+|---|---|
+| `Ctrl+N` nova página · `Ctrl+O` abrir · `Ctrl+Shift+O` abrir solução | `Ctrl+S` salvar · `Ctrl+Shift+S` salvar tudo · `Ctrl+F4` fechar |
+| `Ctrl+Z` / `Ctrl+Y` desfazer / refazer · `Ctrl+D` duplicar | `Esc` seleciona o pai · `Ctrl+A` tudo · setas movem 1 px (`Shift`: 10 px) |
+| `Ctrl+G` agrupar em Grid · `Ctrl+Shift+G` desagrupar | |
+
+| Compilar e navegar | |
+|---|---|
+| `Ctrl+Shift+B` compilar solução · `Ctrl+B` compilar projeto | `F5` / `Ctrl+F5` iniciar · `Shift+F5` parar · `Ctrl+Break` cancelar |
+| `Ctrl+Q` pesquisar · `F4` propriedades · `F7` código/designer | `Ctrl+Alt+L` Gerenciador de Soluções · `Ctrl+Tab` próximo documento |
+| `Ctrl+Alt+I` assistente · `Ctrl+Alt+H` histórico visual | `Ctrl+0` ajustar tudo · `Ctrl+Shift+0` ajustar à seleção · `F1` todos os atalhos |
+
+| No editor de código | |
+|---|---|
+| `Shift+Alt+F` formatar documento · `Ctrl+K, Ctrl+F` formatar seleção | `Ctrl+K, Ctrl+C` / `Ctrl+K, Ctrl+U` comentar / descomentar |
+| `Ctrl+F` / `Ctrl+H` localizar / substituir | `Ctrl+G` ir para a linha |
+
+> No teclado ABNT2, `Ctrl+Alt` funciona como `AltGr` dentro de campos de texto; por isso os atalhos com `Ctrl+Alt` não disparam enquanto você digita.
+
+</details>
+
+<br>
+
+## 🧱 Arquitetura
+
+```text
+Pincel.sln
 ├── src/
-│   ├── Pincel.Core/            Lógica sem WinUI (testável): modelo de XAML, edição,
-│   │                           diff de texto, desfazer, soluções, animação, Grid
-│   └── Pincel/                 O app WinUI 3
-│       ├── Shell/              Janelas de ferramenta e abas de documento
-│       ├── Documents/          Visão de cada documento aberto
-│       ├── Design/             Artboard, régua, propriedades e tipos do WinUI
-│       ├── Editor/             Ponte com o Monaco e esquema do XAML
-│       ├── Panels/             Soluções, Ativos, Estados, Objetos, Propriedades,
-│       │                       Git, Lista de Erros, Saída
-│       ├── Build/              Compilar (dotnet) e cliente de Git
-│       ├── Infra/              Tema, configurações, ícones, log
-│       └── Assets/             Monaco compilado, ponte JS, galeria.json, ícone
+│   ├── Pincel.Core     → modelo de XAML, edição, diff de texto, desfazer, soluções, animação, Grid
+│   │                     (sem dependência de WinUI — 100% testável)
+│   ├── Pincel.AI       → provedores de modelo, base de conhecimento, memória, consultor de layout,
+│   │                     sugestão de posição, biblioteca de layouts e motor do assistente
+│   └── Pincel          → o app WinUI 3: Shell, Documents, Design, Editor, Panels, Build, Infra
+│                         + Assets/Editor (Monaco e a ponte com o app)
 └── tests/
-    └── Pincel.Core.Tests/      Testes do Core
+    └── Pincel.Core.Tests
 ```
 
-## Testes
-
-Os testes cobrem o `Pincel.Core` (a parte sem interface) e rodam em qualquer sistema com o .NET 8:
-
-```bash
-dotnet run --project tests/Pincel.Core.Tests
+```powershell
+dotnet run --project tests/Pincel.Core.Tests   # testes do núcleo e da IA
 ```
 
-## Solução de problemas
+**Engenharia em destaque:** preview agrupado (várias mudanças = um carregamento), desfazer por diferença de texto (1000 passos com limite de memória), cache da raiz do projeto e dos recursos, codificação original do arquivo preservada ao salvar (UTF-8 com/sem BOM, UTF-16, ANSI), gravação atômica de configurações e recuperação automática se o processo do editor cair. Erros vão para `%LOCALAPPDATA%\Pincel\pincel.log` e para a janela Saída.
 
-- **Erro de compilação:** abra a **Lista de Erros** e copie tudo ao abrir uma issue.
-- **Editor aparece como texto simples:** falta o WebView2 Runtime. Instale pelo site da Microsoft.
-- **`dotnet` não encontrado ao compilar:** instale o SDK do .NET (ou o Visual Studio).
-- **Algo deu errado e não sei o quê:** veja `%LOCALAPPDATA%\Pincel\pincel.log`.
+<br>
 
-## Licenças de terceiros
+## 🗺️ Próximos passos
 
-- **Monaco Editor 0.57.0** (MIT), Microsoft.
-- **WinUI 3 Gallery** (MIT), Microsoft: origem dos exemplos da galeria.
+- [ ] **Marketplace** de templates e componentes
+- [ ] **Profiler visual** — contagem de elementos, profundidade da árvore, custo de layout
+- [ ] **Autocompletar XAML com IA** dentro do editor, enquanto você digita
+- [ ] **Modelo embutido** (ONNX Runtime GenAI), dispensando servidor local
 
-Textos completos em [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Histórico completo de mudanças em [`CHANGELOG.md`](CHANGELOG.md).
+
+<br>
+
+## 📜 Licença
+
+**Pincel © 2025–2026 Gustavo Bitencourt. Todos os direitos reservados.**
+
+O código-fonte está disponível sob a **[Licença Pincel de Uso Pessoal e Não Comercial](LICENSE.md)**:
+
+| ✅ Permitido | ❌ Proibido sem autorização por escrito do autor |
+|---|---|
+| Baixar, estudar e compilar o código | **Vender**, revender ou cobrar pelo Pincel ou por versões modificadas |
+| Usar para criar seus próprios apps | Distribuir cópias ou versões modificadas |
+| Modificar **para uso pessoal** | Usar como base de produto, serviço ou SaaS comercial |
+| | Remover avisos de autoria e licença |
+
+Essas regras valem também para modificações feitas com a ajuda de ferramentas de IA. Para **licenciamento comercial**, entre em contato pelo site do autor.
+
+Componentes de terceiros mantêm as próprias licenças — veja [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+
+<br>
+
+## ⚖️ Marcas registradas
+
+O Pincel é um projeto **independente** e **não é afiliado, endossado nem patrocinado pela Microsoft**. Microsoft, Windows, WinUI, Visual Studio, Blend, Visual Studio Code, WebView2 e .NET são marcas registradas da Microsoft Corporation, citadas aqui apenas para descrever compatibilidade. O editor Monaco e os exemplos da WinUI 3 Gallery são usados sob a licença MIT.
+
+<br>
+
+---
+
+<div align="center">
+
+## 👤 Autor
+
+Desenvolvido por **[Gustavo Bitencourt](https://axchys.com.br/)**
+
+<sub>Feito com C#, WinUI 3 e muito café.</sub>
+
+</div>

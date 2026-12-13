@@ -1,0 +1,23 @@
+# Saída de compilação
+bin/
+obj/
+[Aa]pp[Pp]ackages/
+[Bb]undle[Aa]rtifacts/
+*.binlog
+
+# Visual Studio / Rider / VS Code (estado local do usuário)
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.rsuser
+*.userprefs
+
+# Testes
+[Tt]est[Rr]esults/
+*.trx
+*.coverage
+
+# Temporário do Pincel ao salvar (troca atômica)
+*.pincel-tmp
