@@ -1,276 +1,226 @@
-<div align="center">
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.svg"><img src="docs/readme/hero-light.svg" alt="Pincel, o designer que entende XAML. Um designer visual de XAML para WinUI 3, com editor de código e assistente de IA opcional na mesma janela." width="100%"></picture></p>
 
-# 🖌️ Pincel
-
-### O designer visual de XAML que o WinUI 3 nunca teve.
-
-Arraste, alinhe, anime e gere telas com IA — direto nos `.xaml` do seu projeto, com o código e o design sempre sincronizados.
-
-<br>
-
-![Versão](https://img.shields.io/badge/vers%C3%A3o-0.3.4-6E56CF?style=for-the-badge)
-![.NET](https://img.shields.io/badge/.NET-10_LTS-512BD4?style=for-the-badge&logo=dotnet&logoColor=white)
-![WinUI](https://img.shields.io/badge/WinUI-3-0078D4?style=for-the-badge&logo=windows11&logoColor=white)
-![Windows App SDK](https://img.shields.io/badge/Windows_App_SDK-2.7.2-0F6CBD?style=for-the-badge)
-![Licença](https://img.shields.io/badge/licen%C3%A7a-uso_pessoal_%C2%B7_n%C3%A3o_comercial-B42318?style=for-the-badge)
+<p align="center">
+  <a href="#designer"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/botao-recursos-dark.svg"><img src="docs/readme/botao-recursos-light.svg" alt="Ver recursos" height="46"></picture></a>&nbsp;
+  <a href="../../releases"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/botao-versoes-dark.svg"><img src="docs/readme/botao-versoes-light.svg" alt="Versões" height="46"></picture></a>&nbsp;
+  <a href="https://axchys.com.br/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/botao-site-dark.svg"><img src="docs/readme/botao-site-light.svg" alt="axchys.com.br" height="46"></picture></a>
+</p>
 
 <br>
 
-[**Recursos**](#-recursos) · [**Começar**](#-começar-em-3-passos) · [**Assistente de IA**](#-assistente-de-ia) · [**Arquitetura**](#-arquitetura) · [**Licença**](#-licença) · [**Autor**](#-autor)
+<p align="center"><img src="docs/readme/janela.svg" alt="Janela do Pincel com o Gerenciador de Soluções, a árvore de objetos, o artboard com um botão selecionado, o editor de XAML e o painel Propriedades" width="100%"></p>
 
-</div>
-
----
-
-## ✨ Por que o Pincel existe
-
-Quem desenvolve para **WinUI 3** escreve XAML às cegas: o Visual Studio não oferece um designer visual de arrastar e soltar para projetos WinUI 3 — só ferramentas que funcionam com o app já rodando.
-
-O **Pincel** preenche essa lacuna. É um designer completo, feito em **C# com WinUI 3**, que abre a sua solução, renderiza as telas de verdade e deixa você editar no **artboard** ou no **código** — os dois lados sempre em sincronia. Por cima disso, traz um **consultor de design em tempo real**, uma **biblioteca de layouts prontos** e um **assistente de IA** que roda com modelos locais ou na nuvem.
-
-> O visual do Pincel é **inspirado** nas ferramentas clássicas de design de XAML para Windows — painéis encaixados, artboard central, tema escuro —, para que quem já trabalhou com elas se sinta em casa desde o primeiro minuto. Toda a interface, os ícones e o código do Pincel foram desenvolvidos de forma independente.
+<p align="center"><sub>Ilustração da interface, com dados fictícios.</sub></p>
 
 <br>
 
-## 🚀 Recursos
+O Pincel abre soluções e projetos WinUI 3, deixa você montar a tela arrastando controles e mantém o código ao lado, sincronizado nos dois sentidos. A interface é inspirada no Blend for Visual Studio, e o app é feito em C# com WinUI 3 e .NET 10.
 
-<table>
-<tr>
-<td width="50%" valign="top">
-
-### 🎨 Designer visual
-Artboard com o XAML renderizado de verdade: mover, redimensionar, desenhar controles, **seleção múltipla**, alinhar e igualar tamanhos, **trilhos do Grid** com proporções em estrela, **recursos do `App.xaml`** aplicados no preview e **`AdaptiveTrigger`** reagindo ao tamanho do artboard.
-
-</td>
-<td width="50%" valign="top">
-
-### ⌨️ Editor de código de verdade
-**Monaco** (o motor do VS Code), rodando 100% local. **IntelliSense de XAML** gerado a partir dos tipos reais do WinUI, erros sublinhados na hora, formatação, dobras e navegação em arquivos C#. Seleção sincronizada nos dois sentidos com o designer.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### 🧭 Consultor de design em tempo real
-Analisa a tela a cada mudança — **alinhamento, espaçamento na grade de 4 px, hierarquia, contraste WCAG, acessibilidade e responsividade** — e marca os pontos com indicadores coloridos. Nunca altera nada sozinho: quando há correção pronta, é um clique (com Ctrl+Z).
-
-</td>
-<td valign="top">
-
-### 🎯 Sugestão de posição ao vivo
-Enquanto você arrasta ou desenha um elemento, uma sombra mostra **o melhor lugar para ele** e o porquê: campo embaixo de campo, ação principal no fim do formulário, título no topo, pesquisa no cabeçalho.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### 📚 Biblioteca de layouts
-**16 telas prontas em 8 categorias** — dashboards, login, CRM, planos SaaS, onboarding, administração, kanban, agenda, landing pages — com prévia ao vivo e **componentes próprios** salvos da seleção. Tudo com controles nativos: funciona no claro, escuro e alto contraste.
-
-</td>
-<td valign="top">
-
-### 🎬 Estados e animação
-**Gravação de estado** (mexeu na propriedade, virou `Setter` no `VisualState`), **linha do tempo** com quadros-chave arrastáveis, Storyboards tocando no artboard e prévia das `VisualTransitions`.
-
-</td>
-</tr>
-<tr>
-<td valign="top">
-
-### 🕘 Histórico visual
-Toda mudança grande gera uma versão. Compare a versão escolhida com a atual **lado a lado** e restaure com um clique.
-
-</td>
-<td valign="top">
-
-### 🛠️ Ambiente completo
-Gerenciador de Soluções, **compilar e rodar** (`dotnet build`), Lista de Erros com erros do compilador de XAML, janela Saída, **alterações do Git** e pesquisa global de comandos e arquivos (**Ctrl+Q**).
-
-</td>
-</tr>
-</table>
+A versão atual é a **0.5.0-preview.25**, uma prévia para testes. Antes de usar num projeto de trabalho, leia o [estado do projeto](#estado-do-projeto).
 
 <br>
 
-## ⚡ Começar em 3 passos
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/numeros-dark.svg"><img src="docs/readme/numeros-light.svg" alt="84 controles do WinUI com ícone no catálogo. 267 exemplos prontos na galeria de controles. 16 layouts de página para começar uma tela. 100% local: designer e editor rodam sem internet." width="100%"></picture></p>
 
-> **Requisitos:** Windows 10 1809+ (recomendado Windows 11) · Visual Studio 2026 com a carga de trabalho **Desenvolvimento de aplicativos WinUI** · SDK do **.NET 10** · Microsoft Edge **WebView2 Runtime** (já vem no Windows 11).
+<br>
 
-```text
-1. Abra  Pincel.sln  no Visual Studio 2026
-2. Selecione  Debug · x64  e o projeto de inicialização  Pincel
-3. Pressione  F5
-```
+<a id="designer"></a>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/designer-dark.svg"><img src="docs/readme/designer-light.svg" alt="Arraste na tela. O XAML acompanha. Um botão é alargado no artboard e o valor de Width muda no código." width="100%"></picture></p>
 
-Na primeira execução o NuGet baixa o Windows App SDK. O app roda "solto", sem MSIX.
+Mova, redimensione, gire, alinhe e meça distâncias direto no artboard, com régua, guias e linhas de ajuste. Margin, Padding e CornerRadius também são editados ali, sem digitar números.
 
-Também dá para abrir direto pela linha de comando:
+O editor é o Monaco, com IntelliSense montado a partir dos tipos reais do WinUI e dos recursos, nomes e bindings do seu projeto. Em C#, a análise usa o Roslyn.
+
+<br>
+
+<a id="responsividade"></a>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/responsividade-dark.svg"><img src="docs/readme/responsividade-light.svg" alt="Uma página, todos os tamanhos. A mesma página em três larguras, com o resultado da verificação de cada uma." width="100%"></picture></p>
+
+Compare a mesma página em vários tamanhos, simule escala, fonte maior e textos longos, e preencha a tela com dados de exemplo em JSON. O teste de larguras aponta onde o layout corta ou sobrepõe alguma coisa.
+
+<br>
+
+<a id="animacao"></a>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/animacao-dark.svg"><img src="docs/readme/animacao-light.svg" alt="Movimento com quadros-chave e curvas. Linha do tempo com três trilhas, uma curva Bézier e a prévia." width="100%"></picture></p>
+
+Edite animações na linha do tempo, grave transformações feitas no artboard e ajuste as curvas. Ligue uma tela à outra num mapa de navegação para testar o fluxo, e exporte em PNG ou MP4.
+
+<br>
+
+<a id="consultor"></a>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/consultor-dark.svg"><img src="docs/readme/consultor-light.svg" alt="Sete notas enquanto você edita: alinhamento, espaçamento, hierarquia visual, consistência, acessibilidade, responsividade e complexidade do layout." width="100%"></picture></p>
+
+O consultor analisa a página e explica cada problema, inclusive contraste pelo WCAG. As regras são ajustáveis e o relatório sai em Markdown. Ele só sugere: nada muda sem você aplicar.
+
+<br>
+
+<a id="assistente"></a>
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/assistente-dark.svg"><img src="docs/readme/assistente-light.svg" alt="A IA propõe. Você revisa e aplica. Um pedido vira uma lista de mudanças no XAML, com os botões Aplicar e Descartar." width="100%"></picture></p>
+
+Gere telas, melhore uma seleção, crie estilos ou refatore páginas e ViewModels. Toda mudança passa pela sua revisão.
+
+Use um modelo no seu computador (Ollama, LM Studio, Foundry Local ou ONNX) ou uma API (OpenAI, Azure OpenAI, Anthropic, Google Gemini, DeepSeek, OpenRouter e compatíveis). Dá para bloquear provedores externos, definir um teto de custo e deixar arquivos de fora com o `.pincelignore`.
+
+<br>
+
+### Atalhos
+
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/ferramentas-dark.svg"><img src="docs/readme/ferramentas-light.svg" alt="Ferramentas: V seleção, A seleção direta, H mão, Z zoom, P caneta, T TextBlock, M retângulo, L elipse, G Grid, K StackPanel, B Border, U Button." width="100%"></picture></p>
+
+<kbd>Ctrl</kbd> <kbd>Q</kbd> pesquisa qualquer comando e <kbd>F1</kbd> mostra a lista de atalhos.
+
+<details>
+<summary>Os que mais ajudam no dia a dia</summary>
+<br>
+
+- <kbd>F7</kbd> alterna entre o designer e o código
+- <kbd>F5</kbd> compila e executa o seu projeto
+- <kbd>Alt</kbd> + arrastar duplica o objeto
+- <kbd>Ctrl</kbd> <kbd>R</kbd> repete a última transformação
+- <kbd>Ctrl</kbd> <kbd>T</kbd> liga a transformação livre
+- <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>L</kbd> bloqueia e <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>H</kbd> oculta a seleção
+- <kbd>Ctrl</kbd> <kbd>0</kbd> ajusta tudo na tela
+- <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>I</kbd> abre o Assistente de IA
+
+</details>
+
+<br>
+
+### Começar
+
+O Pincel é feito para o Windows 11, em x64 e ARM64 (a versão ARM64 ainda não foi testada num aparelho). As versões publicadas ficam em [Releases](../../releases).
+
+Abra uma solução pelo menu Arquivo ou passe o caminho na linha de comando:
 
 ```powershell
-Pincel.exe MeuApp.sln
-Pincel.exe Tela.xaml
-Pincel.exe C:\pasta\do\projeto
+Pincel.exe MeuApp.sln          # uma solução
+Pincel.exe Tela.xaml           # uma página
+Pincel.exe C:\projetos\MeuApp  # uma pasta
+Pincel.exe --safe              # editor simples e configurações temporárias
 ```
 
-> 💡 Se o WebView2 não estiver disponível, o Pincel troca automaticamente para um editor de texto simples e avisa — nada de tela travada em "Carregando…".
+Para compilar e executar os seus projetos de dentro do Pincel, tenha o SDK do .NET instalado. O editor usa o WebView2, que já vem no Windows 11.
 
 <br>
 
-## 🤖 Assistente de IA
+### Privacidade
 
-Painel **Assistente** (`Ctrl+Alt+I`): **gerar tela por descrição**, melhorar a seleção, gerar estilos e animações, revisar UX e acessibilidade, documentar a tela e propor a arquitetura **MVVM**. O resultado aparece com prévia e pode ser aberto como página nova, substituir a tela, entrar na seleção ou ir para os recursos.
+O designer e o editor funcionam sem internet. As chaves de API ficam cifradas pelo Windows no seu perfil, e o histórico de conversas com a IA vem desligado. Com um provedor externo, o Pincel mostra o que vai sair do computador antes de enviar.
 
-| Tipo | Provedores | Privacidade |
-|---|---|---|
-| **Local** | Ollama · LM Studio · Foundry Local · qualquer servidor compatível com a API da OpenAI | Nada sai do computador |
-| **Nuvem** | OpenAI · Azure OpenAI · Anthropic · Google Gemini · DeepSeek · OpenRouter · APIs compatíveis | Chave cifrada pelo Windows (DPAPI) |
+Os relatórios de falha ficam na sua máquina, sem caminhos, nomes de usuário, e-mails ou chaves.
+
+<br>
+
+### Estado do projeto
+
+Esta é uma prévia. Na última validação registrada, as suítes de teste e a compilação x64 passaram, e o app abriu em modo seguro. A abertura normal falhou com o erro `0xC000027B`; se isso acontecer com você, tente `Pincel.exe --safe`. A validação visual completa e a execução em ARM64 ainda estão pendentes.
 
 <details>
-<summary><b>Modelos locais sugeridos (1B a 14B)</b></summary>
+<summary>Limites conhecidos</summary>
+<br>
+
+- **Visual.** O editor de código não segue o alto contraste do Windows.
+- **Responsividade.** A simulação de fonte é aproximada, e a verificação testa até 12 estados por largura.
+- **XAML.** A análise vai até 900 arquivos e 10 MB. Tipos gerados e recursos externos podem exigir revisão.
+- **IA.** O índice do projeto é atualizado sob demanda. Os fluxos ainda não foram testados com modelos reais.
+- **Projeto.** Ao mover ou copiar arquivos, condições e curingas do MSBuild não são ajustados.
+- **Animação.** A gravação do protótipo usa 15 quadros por segundo, por até 60 segundos. O MP4 precisa do FFmpeg.
+- **Painéis.** Há no máximo dois grupos de documentos abertos lado a lado.
+
+</details>
+
+O que mudou em cada versão está no [CHANGELOG](CHANGELOG.md).
 
 <br>
 
-| Porte | Modelos |
-|---|---|
-| **1B** | `qwen2.5-coder:1.5b` · `llama3.2:1b` · `gemma3:1b` |
-| **3B** | `qwen2.5-coder:3b` · `phi4-mini` |
-| **7B** | `qwen2.5-coder:7b` |
-| **14B** | `qwen2.5-coder:14b` · `phi4` |
+### Para ir além
+
+<details>
+<summary>Criar uma extensão</summary>
+<br>
+
+Uma extensão pode acrescentar comandos, regras de inspeção, importadores, exportadores e painéis. Elas vêm desligadas: ative em **Ferramentas › Extensões…** e reabra o Pincel. Como rodam com as mesmas permissões do app, instale só as de quem você confia.
+
+Crie uma subpasta em `%LOCALAPPDATA%\Pincel\Extensoes` com a `.dll` e um `pincel-extension.json`:
+
+```json
+{ "Id": "empresa.exemplo", "Name": "Exemplo", "Version": "1.0.0", "ApiVersion": 1, "Entry": "Exemplo.dll" }
+```
+
+O Id tem de 2 a 64 caracteres: minúsculas, números, ponto, hífen ou `_`. A `.dll` referencia `Pincel.Core` e tem uma classe pública que implementa `IPincelExtension`:
+
+```csharp
+using System.Xml.Linq;
+using Pincel.Core.Extensions;
+
+public sealed class Exemplo : IPincelExtension
+{
+    public void Initialize(IExtensionContext context)
+    {
+        context.AddCommand("Dizer olá", () => { context.Log("olá"); return Task.CompletedTask; });
+        context.AddAdvisorRule(new SemTitulo());
+    }
+}
+
+public sealed class SemTitulo : IAdvisorRule
+{
+    public string Title => "Página sem título";
+
+    public IEnumerable<string> Check(XDocument page)
+    {
+        if (!page.Descendants().Any(e => e.Name.LocalName == "TextBlock"))
+            yield return "Nenhum TextBlock na página.";
+    }
+}
+```
+
+Os comandos aparecem no <kbd>Ctrl</kbd> <kbd>Q</kbd>, na categoria Extensões. Se uma extensão falhar ao iniciar, o Pincel mostra o motivo e descarta tudo o que ela registrou.
 
 </details>
 
 <details>
-<summary><b>Como a IA sabe o que fazer — base de conhecimento e memória</b></summary>
-
+<summary>Usar IA local com ONNX</summary>
 <br>
 
-**Base de conhecimento embutida.** Regras de XAML válido no WinUI 3, grade de 4 px, rampa de tipos, recursos de tema, contraste, acessibilidade, padrões de formulários, login, dashboards, navegação, responsividade, animações, MVVM e onde posicionar cada elemento. A cada pedido, uma busca por relevância escolhe só os trechos úteis, e **o tamanho do modelo decide quanto entra**: um modelo 1B recebe instruções curtas e ~2 KB de contexto; um modelo de nuvem, ~30 KB.
+O módulo opcional `Pincel.Onnx` gera texto na CPU com o ONNX Runtime GenAI, num processo separado que libera a memória ao terminar. Ele fica numa subpasta `Onnx`, ao lado do `Pincel.exe`.
 
-**Memória compactada por projeto.** As conversas não são guardadas. Depois de cada resposta, um processo em segundo plano resume o que importa em tópicos (preferências, decisões, fatos do projeto, telas geradas), junta repetições e descarta o menos relevante. Dá para ver e apagar tudo na aba **Memória**.
-
-**Sem modelo configurado**, "Gerar tela" escolhe o layout mais próximo da biblioteca e "Revisar UX" usa o consultor — o Pincel continua útil offline e sem IA.
+Em **Ferramentas › Assistente de IA…**, escolha ONNX Runtime GenAI e aponte a pasta do modelo, com `genai_config.json`, pesos ONNX, vocabulário e template de conversa. Um `.onnx` avulso ou um modelo GGUF não serve. Os modelos não vêm junto e têm licenças próprias.
 
 </details>
-
-<br>
-
-## 🔒 Privacidade por padrão
-
-O Pincel **não acessa a internet sozinho**. A rede só é usada quando você pede:
-
-- **Compilar/rodar** — o `dotnet build` pode restaurar pacotes do NuGet;
-- **Git** com remoto — buscar, puxar, enviar;
-- **Assistente com API externa** — envia a sua descrição, o XAML da tela/seleção e a memória do projeto.
-
-Editor, IntelliSense, preview e consultor são **100% locais**. O editor carrega apenas arquivos da própria pasta do Pincel; qualquer outro endereço é bloqueado.
-
-<br>
-
-## ⌨️ Atalhos
 
 <details>
-<summary><b>Ver todos os atalhos</b></summary>
-
+<summary>Empacotar o seu app em MSIX</summary>
 <br>
 
-| Ferramentas | |
-|---|---|
-| `V` seleção · `A` seleção direta · `H` mão · `Z` zoom | `M` retângulo · `L` elipse · `B` Border · `G` Grid |
-| `K` StackPanel · `T` texto · `U` botão · `P` caneta | |
-
-| Arquivo e edição | |
-|---|---|
-| `Ctrl+N` nova página · `Ctrl+O` abrir · `Ctrl+Shift+O` abrir solução | `Ctrl+S` salvar · `Ctrl+Shift+S` salvar tudo · `Ctrl+F4` fechar |
-| `Ctrl+Z` / `Ctrl+Y` desfazer / refazer · `Ctrl+D` duplicar | `Esc` seleciona o pai · `Ctrl+A` tudo · setas movem 1 px (`Shift`: 10 px) |
-| `Ctrl+G` agrupar em Grid · `Ctrl+Shift+G` desagrupar | |
-
-| Compilar e navegar | |
-|---|---|
-| `Ctrl+Shift+B` compilar solução · `Ctrl+B` compilar projeto | `F5` / `Ctrl+F5` iniciar · `Shift+F5` parar · `Ctrl+Break` cancelar |
-| `Ctrl+Q` pesquisar · `F4` propriedades · `F7` código/designer | `Ctrl+Alt+L` Gerenciador de Soluções · `Ctrl+Tab` próximo documento |
-| `Ctrl+Alt+I` assistente · `Ctrl+Alt+H` histórico visual | `Ctrl+0` ajustar tudo · `Ctrl+Shift+0` ajustar à seleção · `F1` todos os atalhos |
-
-| No editor de código | |
-|---|---|
-| `Shift+Alt+F` formatar documento · `Ctrl+K, Ctrl+F` formatar seleção | `Ctrl+K, Ctrl+C` / `Ctrl+K, Ctrl+U` comentar / descomentar |
-| `Ctrl+F` / `Ctrl+H` localizar / substituir | `Ctrl+G` ir para a linha |
-
-> No teclado ABNT2, `Ctrl+Alt` funciona como `AltGr` dentro de campos de texto; por isso os atalhos com `Ctrl+Alt` não disparam enquanto você digita.
+Em **Compilar › Empacotar aplicativo MSIX…**, indique uma pasta de publicação dedicada. O Pincel usa o MakeAppx e o SignTool do Windows SDK e ignora arquivos `.pfx`, `.p12`, `.key`, `.pem` e `.pdb`. Para instalar em outras máquinas, assine com um certificado em que elas confiem. Com um endereço HTTPS, ele também gera o `.appinstaller` para atualizações.
 
 </details>
 
+<details>
+<summary>Entender a estrutura do repositório</summary>
 <br>
-
-## 🧱 Arquitetura
 
 ```text
-Pincel.sln
-├── src/
-│   ├── Pincel.Core     → modelo de XAML, edição, diff de texto, desfazer, soluções, animação, Grid
-│   │                     (sem dependência de WinUI — 100% testável)
-│   ├── Pincel.AI       → provedores de modelo, base de conhecimento, memória, consultor de layout,
-│   │                     sugestão de posição, biblioteca de layouts e motor do assistente
-│   └── Pincel          → o app WinUI 3: Shell, Documents, Design, Editor, Panels, Build, Infra
-│                         + Assets/Editor (Monaco e a ponte com o app)
-└── tests/
-    └── Pincel.Core.Tests
+src/Pincel         aplicativo WinUI 3: janela, painéis, designer e editor
+src/Pincel.Core    núcleo sem interface: XAML, soluções, layout, ícones e serviços
+src/Pincel.AI      assistente: provedores, base de conhecimento, agente e índice
+tests              33 suítes .NET e os testes do editor em Node
+tools              medições, MSIX, ONNX, busca vetorial e ícones
+Exemplos           cartelas com os ícones do Pincel
 ```
 
-```powershell
-dotnet run --project tests/Pincel.Core.Tests   # testes do núcleo e da IA
-```
-
-**Engenharia em destaque:** preview agrupado (várias mudanças = um carregamento), desfazer por diferença de texto (1000 passos com limite de memória), cache da raiz do projeto e dos recursos, codificação original do arquivo preservada ao salvar (UTF-8 com/sem BOM, UTF-16, ANSI), gravação atômica de configurações e recuperação automática se o processo do editor cair. Erros vão para `%LOCALAPPDATA%\Pincel\pincel.log` e para a janela Saída.
+</details>
 
 <br>
 
-## 🗺️ Próximos passos
+<p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/rodape-dark.svg"><img src="docs/readme/rodape-light.svg" alt="Tem uma ideia para o Pincel? Conte numa issue, ou veja o que mais estou construindo no meu site." width="100%"></picture></p>
 
-- [ ] **Marketplace** de templates e componentes
-- [ ] **Profiler visual** — contagem de elementos, profundidade da árvore, custo de layout
-- [ ] **Autocompletar XAML com IA** dentro do editor, enquanto você digita
-- [ ] **Modelo embutido** (ONNX Runtime GenAI), dispensando servidor local
-
-Histórico completo de mudanças em [`CHANGELOG.md`](CHANGELOG.md).
-
-<br>
-
-## 📜 Licença
-
-**Pincel © 2025–2026 Gustavo Bitencourt. Todos os direitos reservados.**
-
-O código-fonte está disponível sob a **[Licença Pincel de Uso Pessoal e Não Comercial](LICENSE.md)**:
-
-| ✅ Permitido | ❌ Proibido sem autorização por escrito do autor |
-|---|---|
-| Baixar, estudar e compilar o código | **Vender**, revender ou cobrar pelo Pincel ou por versões modificadas |
-| Usar para criar seus próprios apps | Distribuir cópias ou versões modificadas |
-| Modificar **para uso pessoal** | Usar como base de produto, serviço ou SaaS comercial |
-| | Remover avisos de autoria e licença |
-
-Essas regras valem também para modificações feitas com a ajuda de ferramentas de IA. Para **licenciamento comercial**, entre em contato pelo site do autor.
-
-Componentes de terceiros mantêm as próprias licenças — veja [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+<p align="center">
+  <a href="../../issues"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/botao-issue-dark.svg"><img src="docs/readme/botao-issue-light.svg" alt="Abrir uma issue" height="46"></picture></a>&nbsp;
+  <a href="https://axchys.com.br/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/botao-site-dark.svg"><img src="docs/readme/botao-site-light.svg" alt="axchys.com.br" height="46"></picture></a>&nbsp;
+  <a href="https://www.linkedin.com/in/gustavo-soares-bitencourt/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/botao-linkedin-dark.svg"><img src="docs/readme/botao-linkedin-light.svg" alt="LinkedIn" height="46"></picture></a>
+</p>
 
 <br>
 
-## ⚖️ Marcas registradas
-
-O Pincel é um projeto **independente** e **não é afiliado, endossado nem patrocinado pela Microsoft**. Microsoft, Windows, WinUI, Visual Studio, Blend, Visual Studio Code, WebView2 e .NET são marcas registradas da Microsoft Corporation, citadas aqui apenas para descrever compatibilidade. O editor Monaco e os exemplos da WinUI 3 Gallery são usados sob a licença MIT.
-
-<br>
-
----
-
-<div align="center">
-
-## 👤 Autor
-
-Desenvolvido por **[Gustavo Bitencourt](https://axchys.com.br/)**
-
-<sub>Feito com C#, WinUI 3 e muito café.</sub>
-
-</div>
+<p align="center"><sub>Feito por <a href="https://axchys.com.br/">Gustavo Bitencourt</a>. © 2026 Axchys, todos os direitos reservados: veja a <a href="LICENSE">licença</a>.<br>Monaco, Clipper2, Roslyn, Windows App SDK e os demais componentes têm <a href="THIRD-PARTY-NOTICES.md">licenças próprias</a>.</sub></p>
