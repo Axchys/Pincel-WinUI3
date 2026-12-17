@@ -1,3 +1,8 @@
+> [!IMPORTANT]
+> **Próxima atualização: Pincel 0.6.1* Pre-release*
+> Sai em **12/12/2026, às 22h00** (horário de Brasília).
+> Para ser avisado, clique em **Watch › Custom › Releases** no topo da página.
+
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/hero-dark.svg"><img src="docs/readme/hero-light.svg" alt="Pincel, o designer que entende XAML. Um designer visual de XAML para WinUI 3, com editor de código e assistente de IA opcional na mesma janela." width="100%"></picture></p>
 
 <p align="center">
