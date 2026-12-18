@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101011">
+<meta name="description" content="Pincel — designer visual de XAML para WinUI 3. Crie, ajuste e anime interfaces do Windows com o código sempre ao seu lado.">
+<meta property="og:title" content="Pincel — Desenhe. Programe. Crie.">
+<meta property="og:description" content="Um ambiente visual para criar aplicações WinUI 3, por Axchys.">
+<meta property="og:type" content="website">
+<title>Pincel — Desenhe. Programe. Crie.</title>
+<link rel="icon" href="assets/favicon.ico">
+<link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="experience.css">
+<link rel="stylesheet" href="brush-story.css">
+<link rel="stylesheet" href="light.css">
+<script src="brush-actor.js" defer></script>
+<script src="brush-story.js" defer></script>
+<script src="brush-paint.js" defer></script>
+<script src="experience.js" defer></script>
+<script>try{const t=localStorage.getItem('pincel-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
+<script src="script.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main" data-en="Skip to content">Ir para o conteúdo</a>
+<svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+<symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+<symbol id="icon-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+<symbol id="github" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 .9a11.1 11.1 0 0 0-3.51 21.63c.55.1.76-.24.76-.53v-2.06c-3.09.67-3.74-1.31-3.74-1.31-.5-1.29-1.23-1.63-1.23-1.63-1.01-.69.08-.68.08-.68 1.12.08 1.71 1.15 1.71 1.15.99 1.7 2.6 1.21 3.23.93.1-.72.39-1.21.7-1.49-2.47-.28-5.06-1.23-5.06-5.49 0-1.21.43-2.2 1.14-2.98-.11-.28-.49-1.41.11-2.93 0 0 .93-.3 3.05 1.14A10.6 10.6 0 0 1 12 6.27c.94 0 1.87.13 2.75.37 2.12-1.44 3.05-1.14 3.05-1.14.61 1.52.23 2.65.11 2.93.71.78 1.14 1.77 1.14 2.98 0 4.27-2.6 5.2-5.08 5.48.4.35.75 1.02.75 2.06V22c0 .3.2.64.77.53A11.1 11.1 0 0 0 12 .9Z"/></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M20 15.2A8.6 8.6 0 0 1 8.8 4 8.7 8.7 0 1 0 20 15.2Z"/></symbol>
+<symbol id="menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+<symbol id="pointer" viewBox="0 0 24 24"><path d="m5 3 14 9-7 1.5L9 20 5 3Z"/></symbol>
+<symbol id="rect" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="1"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M12 3v18M3 12h18"/></symbol>
+<symbol id="text" viewBox="0 0 24 24"><path d="M4 5h16M12 5v15M8 20h8"/></symbol>
+<symbol id="pen" viewBox="0 0 24 24"><path d="m4 20 2-7L16 3l5 5-10 10-7 2ZM14 5l5 5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="m8 5 12 7-12 7Z"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+<symbol id="window" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/></symbol>
+<symbol id="code" viewBox="0 0 24 24"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18"/></symbol>
+<symbol id="spark" viewBox="0 0 24 24"><path d="M12 2l2.5 7.5L22 12l-7.5 2.5L12 22l-2.5-7.5L2 12l7.5-2.5Z"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2L20 9m0-5v5h-5"/></symbol>
+</defs></svg>
+<header class="header">
+<div class="nav-wrap">
+<a class="brand" href="#main" aria-label="Pincel"><img src="assets/pincel.svg" width="34" height="34" alt=""><span>Pincel<span class="brand-dot">.</span></span></a>
+<nav id="nav" class="nav" aria-label="Navegação">
+<span class="nav-pill" aria-hidden="true"></span><a href="#experiencia" data-en="Experience">Experiência</a><a href="#recursos" data-en="Features">Recursos</a><a href="learning.html">Learning</a><a href="#download" data-en="Download">Download</a>
+</nav>
+<div class="nav-actions">
+<button id="language" class="language" type="button" aria-label="Switch to English">EN <span>↗</span></button>
+<button id="theme" class="icon-button" type="button" aria-label="Alternar tema"><svg><use href="#sun"/></svg></button>
+<a class="gh-link icon-button" href="https://github.com/Axchys/Pincel-WinUI3" aria-label="GitHub"><svg><use href="#github"/></svg></a>
+<button id="mobile-menu" class="icon-button mobile-menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Abrir menu"><svg><use href="#menu"/></svg></button>
+</div>
+</div>
+</header>
+<div id="brush-scene" class="brush-scene" aria-hidden="true"><canvas id="brush-trail"></canvas><div id="brush-actor" class="brush-actor"><svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="actor-cabo" x1="205" y1="30" x2="310" y2="196" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#dcbcff"/><stop offset="0.5" stop-color="#9264fb"/><stop offset="1" stop-color="#4a20c4"/></linearGradient>
+    <linearGradient id="actor-virola" x1="80" y1="176" x2="432" y2="288" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8f66ff"/><stop offset="0.5" stop-color="#5c2fe0"/><stop offset="1" stop-color="#2f0d98"/></linearGradient>
+    <linearGradient id="actor-tras" x1="288" y1="360" x2="432" y2="428" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5a1cba"/><stop offset="0.45" stop-color="#8f38e8"/><stop offset="1" stop-color="#c96cfb"/></linearGradient>
+    <linearGradient id="actor-cerdas" x1="100" y1="482" x2="422" y2="288" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffb13d"/><stop offset="0.33" stop-color="#ff8a78"/><stop offset="0.62" stop-color="#ee62cf"/><stop offset="1" stop-color="#a04df5"/></linearGradient>
+    <radialGradient id="actor-luz" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(90 358) rotate(25) scale(200 120)"><stop offset="0" stop-color="#ffe9b8" stop-opacity="0.65"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="actor-sheenGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- cor do rastro: do roxo das cerdas (início) ao laranja da ponta (fim) -->
+    <linearGradient id="actor-trailGrad" gradientUnits="userSpaceOnUse" x1="-230" y1="470" x2="200" y2="470">
+      <stop offset="0" stop-color="#a04df5"/><stop offset="0.4" stop-color="#ee62cf"/><stop offset="0.75" stop-color="#ff8a78"/><stop offset="1" stop-color="#ffb13d"/>
+    </linearGradient>
+
+    <path id="actor-pCabo" d="M256 20C288 20 313 46 313 78V132C313 158 331 176 357 176V196H155V176C181 176 199 158 199 132V78C199 46 224 20 256 20Z"/>
+    <path id="actor-pTras" d="M238 287H432V356C432 396 400 428 360 428H238Z"/>
+    <path id="actor-pCerdas" d="M80 287H432C432 324 404 350 368 350H346C314 350 288 376 288 408V412C288 456 252 492 208 492H164C118 492 80 454 80 408Z"/>
+    <path id="actor-pVirola" d="M140 176H372C405.1 176 432 202.9 432 236V288H80V236C80 202.9 106.9 176 140 176Z"/>
+    <clipPath id="actor-clipTop"><rect x="-100" y="-300" width="712" height="536"/></clipPath>
+    <clipPath id="actor-clipBottom"><rect x="-100" y="246" width="712" height="500"/></clipPath>
+    <clipPath id="actor-clipIcon"><use href="#actor-pCabo"/><use href="#actor-pTras"/><use href="#actor-pCerdas"/><use href="#actor-pVirola"/></clipPath>
+  </defs>
+
+  <g id="actor-trail"></g>
+
+  <g id="actor-brush">
+    <g id="actor-squash">
+      <g clip-path="url(#actor-clipTop)"><g id="actor-gCabo"><g id="actor-caboG"><use href="#actor-pCabo" fill="url(#actor-cabo)"/></g></g></g>
+      <g clip-path="url(#actor-clipBottom)">
+        <g id="actor-gTras"><path id="actor-trasP" fill="url(#actor-tras)" d="M238 287H432V356C432 396 400 428 360 428H238Z"/></g>
+        <g id="actor-gCerdas">
+          <path id="actor-cerdasP" fill="url(#actor-cerdas)" d="M80 287H432C432 324 404 350 368 350H346C314 350 288 376 288 408V412C288 456 252 492 208 492H164C118 492 80 454 80 408Z"/>
+          <path id="actor-luzLayer" fill="url(#actor-luz)" d="M80 287H432C432 324 404 350 368 350H346C314 350 288 376 288 408V412C288 456 252 492 208 492H164C118 492 80 454 80 408Z"/>
+        </g>
+      </g>
+      <path id="actor-virolaShape" fill="url(#actor-virola)"/>
+      <g clip-path="url(#actor-clipIcon)">
+        <rect id="actor-sheen" x="-90" y="-60" width="180" height="640" fill="url(#actor-sheenGrad)" opacity="0"/>
+      </g>
+    </g>
+  </g>
+</svg></div></div>
+<main id="main">
+<section class="hero wrap">
+<div class="hero-copy hero-v2">
+<div class="hero-left">
+<a class="release" href="https://github.com/Axchys/Pincel-WinUI3/releases/latest"><span class="release-dot"></span><span data-en="Pincel 0.6.1 · Windows 11">Pincel 0.6.1 · Windows 11</span><svg><use href="#external"/></svg></a>
+<h1 data-en="Design.<br>Code.<br>Create.">Desenhe.<br>Programe.<br>Crie<span class="brand-dot">.</span></h1>
+<p class="hero-description" data-en="One canvas. Real XAML. The creative freedom to build native Windows interfaces, from your first idea to the final build.">Uma prancheta. XAML de verdade. A liberdade para criar interfaces nativas do Windows, da primeira ideia à compilação final.</p>
+<div class="hero-actions"><a class="button primary" href="#download"><svg><use href="#icon-download"/></svg><span data-en="Get Pincel">Baixar o Pincel</span><svg class="end-icon"><use href="#arrow"/></svg></a><a class="button outline" href="learning.html"><span data-en="Learn Pincel">Aprender Pincel</span><svg><use href="#arrow"/></svg></a></div>
+</div>
+<div class="hero-mark">
+<div class="mark-top"><span>AXCHYS / PINCEL</span><span>0.6.1</span></div>
+<div class="mark-viewport" id="hero-brush-dock"><img class="brush-fallback" src="assets/pincel.svg" alt="Pincel" width="315" height="315"></div>
+<div class="mark-bottom"><span data-en="An idea taking shape.">Uma ideia ganhando forma.</span><button id="replay-hero" type="button"><svg><use href="#refresh"/></svg><span data-en="Replay">Repetir</span></button></div>
+</div>
+</div>
+<div class="workbench-head" id="experiencia"><div><h2 data-en="Experience Pincel.">Experimente o Pincel.</h2><p data-en="Explore four interactive demonstrations. No installation needed.">Explore quatro demonstrações interativas. Sem precisar instalar.</p></div><span class="preview-label"><i></i><span data-en="Interactive simulation">Simulação interativa</span></span></div>
+<div class="workbench-tabs" role="tablist" aria-label="Demonstrações"><span class="tab-pill" aria-hidden="true"></span><button role="tab" aria-selected="true" aria-controls="demo-design" id="tab-design" data-mode="design"><svg><use href="#pointer"/></svg><span>Designer</span></button><button role="tab" aria-selected="false" aria-controls="demo-responsive" id="tab-responsive" data-mode="responsive"><svg><use href="#grid"/></svg><span data-en="Responsive">Responsividade</span></button><button role="tab" aria-selected="false" aria-controls="demo-animation" id="tab-animation" data-mode="animation"><svg><use href="#play"/></svg><span data-en="Motion">Animação</span></button><button role="tab" aria-selected="false" aria-controls="demo-ai" id="tab-ai" data-mode="ai"><svg><use href="#spark"/></svg><span data-en="AI assistant">Assistente IA</span></button></div>
+<div id="demo-design" class="demo-pane" role="tabpanel" aria-labelledby="tab-design"><div class="stage">
+<div class="stage-top"><span><span class="stage-dot"></span> PINCEL / WINUI 3</span><span data-en="Interactive preview">Prévia interativa</span></div>
+<div class="editor" id="editor">
+<div class="editor-title"><div><img src="assets/pincel.svg" alt="" width="18" height="18"><b>Pincel</b> <span class="editor-project">— Studio.sln</span></div><div class="window-controls" aria-hidden="true">─　□　×</div></div>
+<div class="editor-menubar"><span data-en="File">Arquivo</span><span data-en="Edit">Editar</span><span data-en="View">Exibir</span><span data-en="Project">Projeto</span><span data-en="Build">Compilar</span><span data-en="Tools">Ferramentas</span><span class="editor-run"><svg><use href="#play"/></svg> Debug / ARM64</span></div>
+<div class="editor-tabs"><span class="tab-on"><span class="xml-icon">◇</span> MainPage.xaml <span>×</span></span><span>App.xaml</span><span>Styles.xaml</span></div>
+<div class="editor-body">
+<aside class="explorer"><div class="panel-title" data-en="Solution explorer">Gerenciador de soluções</div><div class="file-search" data-en="Search files…">Buscar arquivos…</div><div class="tree"><div>⌄ &nbsp; <b>Studio</b></div><div class="indent">⌄ &nbsp; <span class="folder">▱</span> Studio</div><div class="indent2">› &nbsp; <span class="folder">▱</span> Assets</div><div class="indent2">⌄ &nbsp; <span class="folder">▱</span> Views</div><div class="indent3 selected-file">◇ &nbsp; MainPage.xaml</div><div class="indent3">◇ &nbsp; Settings.xaml</div><div class="indent2">› &nbsp; <span class="folder">▱</span> ViewModels</div><div class="indent2">◇ &nbsp; App.xaml</div><div class="indent2">◇ &nbsp; Styles.xaml</div></div><div class="layers"><div class="panel-title" data-en="Objects and layers">Objetos e camadas</div><div>⌄ &nbsp; Grid</div><div class="indent">▤ &nbsp; StackPanel</div><div class="indent2">T &nbsp; TextBlock</div><div class="indent2 selected-file">▭ &nbsp; Button</div></div></aside>
+<div class="workspace">
+<div class="canvas-head"><div class="canvas-tools" aria-hidden="true"><span class="tool-active"><svg><use href="#pointer"/></svg></span><span><svg><use href="#rect"/></svg></span><span><svg><use href="#grid"/></svg></span><span><svg><use href="#text"/></svg></span><span><svg><use href="#pen"/></svg></span></div><span class="canvas-label">MainPage</span><span>100% ⌄</span></div>
+<div class="canvas" id="canvas">
+<div class="ruler ruler-h">0　　　　 100　　　　 200　　　　 300　　　　 400　　　　 500</div><div class="ruler ruler-v">0<br><br>100<br><br>200<br><br>300</div>
+<div class="artboard" id="artboard"><div class="artboard-header"><span><span class="app-symbol">✳</span> workspace.</span><span>⋯</span></div><div class="artboard-content"><span class="artboard-mini" data-en="YOUR WORKSPACE">SEU ESPAÇO</span><strong data-en="Make something<br>remarkable.">Crie algo<br>extraordinário.</strong><p data-en="Good ideas deserve a good start.">Boas ideias merecem um bom começo.</p><div class="selection" id="selection"><button id="sample-button" type="button" disabled data-en="Get started">Começar agora</button><i class="handle tl"></i><i class="handle tr"></i><i class="handle bl"></i><i class="handle br"></i><button id="resize-handle" type="button" class="handle resize-handle" aria-label="Arrastar para redimensionar"></button><span id="dimension" class="dimension">168 × 38</span></div></div><div class="artboard-bottom"><span>01 / STUDIO</span><span>✳</span></div></div>
+</div>
+<div class="code-panel"><div class="code-top"><span><svg><use href="#code"/></svg> XAML</span><span data-en="Live synchronization">Sincronização em tempo real</span></div><div class="code-lines" aria-label="Exemplo de código XAML"><div><em>1</em><span class="syntax">&lt;StackPanel</span> <span class="attr">Spacing</span>=<span class="val">"16"</span><span class="syntax">&gt;</span></div><div><em>2</em>　<span class="syntax">&lt;TextBlock</span> <span class="attr">Text</span>=<span class="val" data-en='"Make something remarkable."'>"Crie algo extraordinário."</span> <span class="syntax">/&gt;</span></div><div class="active-line"><em>3</em>　<span class="syntax">&lt;Button</span> <span class="attr">Width</span>=<span class="val">"<input id="code-width" type="number" min="100" max="240" value="168" aria-label="Width em XAML">"</span></div><div><em>4</em>　　 <span class="attr">Background</span>=<span class="val" id="code-color">"#7555dc"</span> <span class="attr">CornerRadius</span>=<span class="val" id="code-radius">"8"</span><span class="syntax">/&gt;</span></div><div><em>5</em><span class="syntax">&lt;/StackPanel&gt;</span></div></div></div>
+</div>
+<aside class="properties"><div class="panel-title" data-en="Properties">Propriedades</div><div class="prop-object"><svg><use href="#rect"/></svg><div><b>Button</b><small>Microsoft.UI.Xaml</small></div></div><div class="prop-section"><span data-en="Layout">Layout</span><label>Width <input id="width-input" type="number" min="100" max="240" value="168"></label><label>Height <input type="number" value="38" disabled></label></div><div class="prop-section"><span data-en="Appearance">Aparência</span><label>CornerRadius <input id="radius-input" type="number" min="0" max="19" value="8"></label><label>Background</label><div class="colors" role="group" aria-label="Background"><button class="swatch active" data-color="#7555dc" aria-label="Purple" style="--swatch:#7555dc"></button><button class="swatch" data-color="#237b67" aria-label="Green" style="--swatch:#237b67"></button><button class="swatch" data-color="#225fac" aria-label="Blue" style="--swatch:#225fac"></button><button class="swatch" data-color="#b94f38" aria-label="Orange" style="--swatch:#b94f38"></button></div></div><div class="prop-section"><span data-en="Alignment">Alinhamento</span><div class="alignment" aria-hidden="true">▏▤　▤　▤▕</div></div></aside>
+</div>
+<div class="editor-status"><span><i></i> <span data-en="Ready">Pronto</span></span><span>UTF-8　 CRLF　 XAML</span></div>
+</div>
+<div class="stage-bottom"><span data-en="Drag the handle or change a property. See the XAML update.">Arraste a alça ou altere uma propriedade. Veja o XAML acompanhar.</span><button id="reset-demo" type="button"><svg><use href="#refresh"/></svg><span data-en="Reset">Reiniciar</span></button></div>
+</div>
+</div>
+<div id="demo-responsive" class="demo-pane alternative-pane" role="tabpanel" aria-labelledby="tab-responsive" hidden>
+<div class="demo-dark"><div class="demo-bar"><span><i></i> Responsividade / MainPage.xaml</span><span>Live preview</span></div><div class="responsive-lab"><div class="lab-controls"><p data-en="Viewport width">Largura da prancheta</p><strong id="viewport-value">800 px</strong><input id="viewport-range" aria-label="Largura da prancheta" type="range" min="320" max="1100" value="800" step="10"><div class="device-buttons"><button data-size="360">360</button><button data-size="768">768</button><button data-size="1024">1024</button></div><div class="code-block"><span>AdaptiveTrigger</span><br>MinWindowWidth="720"</div><p id="breakpoint-msg" aria-live="polite"></p></div><div class="viewport-field"><div class="responsive-screen" id="adaptive-preview"><div class="responsive-title">Studio<span>✳</span></div><div class="responsive-content"><aside><b>Home</b><span>Projects</span><span>Settings</span></aside><div class="responsive-main"><h3 data-en="Good morning.">Bom dia.</h3><div class="responsive-cards"><div><span data-en="Projects">Projetos</span><strong>12</strong></div><div><span data-en="Completed">Concluídos</span><strong>08</strong></div><div><span data-en="In progress">Em andamento</span><strong>04</strong></div></div><div class="mock-lines"><i></i><i></i><i></i></div></div></div></div></div></div><div class="demo-foot" data-en="Change the viewport width to see the adaptive state switch at 720 px.">Altere a largura para visualizar a mudança de estado adaptativo em 720 px.</div></div></div>
+<div id="demo-animation" class="demo-pane alternative-pane" role="tabpanel" aria-labelledby="tab-animation" hidden><div class="demo-dark"><div class="demo-bar"><span><i></i> Storyboard / Entrance</span><span>1000 ms</span></div><div class="motion-lab"><div class="motion-canvas"><div class="motion-object" id="motion-object"><span>✳</span><strong data-en="Ready to create.">Pronto para criar.</strong><p>WinUI 3</p></div></div><div class="timeline-lab"><div class="timeline-controls"><button id="timeline-play" class="lab-button" type="button"><svg><use href="#play"/></svg><span data-en="Play">Reproduzir</span></button><select id="easing" aria-label="Curva de animação"><option value="linear">Linear</option><option value="ease" selected>Ease In-Out</option><option value="out">Ease Out</option></select><strong id="timeline-time">0.00 s</strong></div><div class="time-scale"><span>0.0</span><span>0.25</span><span>0.5</span><span>0.75</span><span>1.0</span></div><div class="track-line"><span>Opacity</span><div><i></i><i></i></div></div><div class="track-line"><span>TranslateY</span><div><i></i><i></i></div></div><input type="range" id="timeline-range" aria-label="Posição na linha do tempo" min="0" max="1000" value="0" step="1"></div></div><div class="demo-foot" data-en="Scrub the timeline, play the animation or change its interpolation curve.">Arraste a linha do tempo, reproduza a animação ou altere a curva de interpolação.</div></div></div>
+<div id="demo-ai" class="demo-pane alternative-pane" role="tabpanel" aria-labelledby="tab-ai" hidden><div class="demo-dark"><div class="demo-bar"><span><i></i> Pincel Assistant</span><span data-en="Offline example">Exemplo offline</span></div><div class="ai-lab"><div class="ai-sample"><div id="ai-example" class="ai-example"><h3 data-en="Sign in">Entrar</h3><label>E-mail<input type="text" placeholder="name@example.com" disabled></label><label data-en="Password">Senha</label><input type="password" value="example" disabled><button id="ai-example-button" disabled data-en="Continue">Continuar</button></div></div><div class="ai-dialogue"><div class="chat-request" data-en="Improve the spacing and visual hierarchy.">Melhore o espaçamento e a hierarquia visual.</div><div class="chat-answer"><strong data-en="Suggested changes">Alterações sugeridas</strong><p data-en="Increase spacing, align the fields and emphasize the primary action.">Aumentar o espaçamento, alinhar os campos e destacar a ação principal.</p><pre><del>Spacing="6"</del>
+<ins>Spacing="16"</ins>
+<del>Width="108"</del>
+<ins>HorizontalAlignment="Stretch"</ins></pre><div class="chat-actions"><button id="ai-apply" type="button" class="lab-button" data-en="Apply example">Aplicar exemplo</button><button id="ai-reset" type="button" data-en="Revert">Reverter</button></div><p id="ai-status" aria-live="polite"></p></div></div></div><div class="demo-foot" data-en="This is a scripted illustration. No model or external API is called.">Esta é uma ilustração programada. Nenhum modelo ou API externa é consultado.</div></div></div>
+<div class="hero-meta"><span><svg><use href="#window"/></svg> Windows 11</span><span>Intel / AMD · x64</span><span>Snapdragon · ARM64</span><a href="https://github.com/Axchys/Pincel-WinUI3"><svg><use href="#github"/></svg><span data-en="View repository">Ver repositório</span><svg><use href="#external"/></svg></a></div>
+</section>
+<section class="features wrap" id="recursos">
+<div class="section-intro" data-brush-heading><h2 data-en="Everything in its<br>right place.">Tudo no seu<br>devido lugar.</h2><p data-en="From the first component to the final interaction, bring design, code and testing into a single workspace.">Do primeiro componente à última interação, reúna design, código e testes em um único ambiente de trabalho.</p></div>
+<div class="feature-list">
+<article class="feature-row reveal"><div class="feature-copy"><div class="feature-icon"><svg><use href="#pointer"/></svg></div><h3 data-en="Design without losing the code.">Crie sem perder o código.</h3><p data-en="Move, align and resize native controls. The visual designer and the Monaco editor stay in sync, in both directions.">Mova, alinhe e redimensione controles nativos. O designer visual e o editor Monaco permanecem sincronizados, nos dois sentidos.</p><ul><li data-en="Real WinUI types and resources">Tipos e recursos reais do WinUI</li><li data-en="Rulers, guides and layout tools">Réguas, guias e ferramentas de layout</li><li data-en="XAML IntelliSense">IntelliSense de XAML</li></ul></div><div data-brush-reveal class="feature-visual graphic-design"><img class="theme-image" src="assets/designer-dark.svg" data-dark="assets/designer-dark.svg" data-light="assets/designer-light.svg" data-dark-en="assets/designer-dark-en.svg" data-light-en="assets/designer-light-en.svg" alt="Demonstração do designer sincronizado com XAML" loading="lazy" width="620" height="560"></div></article>
+<article class="feature-row reverse reveal"><div class="feature-copy"><div class="feature-icon"><svg><use href="#grid"/></svg></div><h3 data-en="One page. Every size.">Uma página. Todos os tamanhos.</h3><p data-en="Compare the same interface at different widths, simulate scale and font sizes, and catch overlaps before they reach users.">Compare a mesma interface em diferentes larguras, simule escalas e tamanhos de fonte e detecte sobreposições antes que cheguem ao usuário.</p><ul><li data-en="Multiple artboards and adaptive states">Várias pranchetas e estados adaptativos</li><li data-en="Breakpoints and layout checks">Breakpoints e validação de layout</li></ul></div><div data-brush-reveal class="feature-visual graphic-responsive"><img class="theme-image" src="assets/responsividade-dark.svg" data-dark="assets/responsividade-dark.svg" data-light="assets/responsividade-light.svg" data-dark-en="assets/responsividade-dark-en.svg" data-light-en="assets/responsividade-light-en.svg" alt="Demonstração de responsividade" loading="lazy" width="620" height="560"></div></article>
+<article class="feature-row reveal"><div class="feature-copy"><div class="feature-icon"><svg><use href="#play"/></svg></div><h3 data-en="Bring the interface to life.">Dê vida à interface.</h3><p data-en="Create keyframes, refine Bézier curves and prototype navigation between screens without leaving your project.">Crie quadros-chave, refine curvas Bézier e prototipe a navegação entre telas sem sair do seu projeto.</p><ul><li data-en="Timeline and transformation recording">Linha do tempo e gravação de transformações</li><li data-en="Interactive navigation map">Mapa de navegação interativo</li><li data-en="PNG and MP4 capture (with FFmpeg)">Captura PNG e MP4 (com FFmpeg)</li></ul></div><div data-brush-reveal class="feature-visual graphic-motion"><img class="theme-image" src="assets/animacao-dark.svg" data-dark="assets/animacao-dark.svg" data-light="assets/animacao-light.svg" data-dark-en="assets/animacao-dark-en.svg" data-light-en="assets/animacao-light-en.svg" alt="Linha do tempo e edição de animações" loading="lazy" width="620" height="560"></div></article>
+</div>
+</section>
+<section class="showcase wrap" id="ferramentas"><div class="section-intro" data-brush-heading><h2 data-en="The entire workflow.<br>One workspace.">O fluxo inteiro.<br>Um só ambiente.</h2><div><p data-en="Go beyond the canvas. Explore the tools that connect design, project management, collaboration and distribution.">Vá além da prancheta. Explore as ferramentas que conectam design, gestão do projeto, colaboração e distribuição.</p><div class="rail-controls"><button id="rail-prev" type="button" aria-label="Anterior">←</button><button id="rail-next" type="button" aria-label="Próximo">→</button></div></div></div><div class="feature-rail" id="feature-rail" tabindex="0">
+<article class="rail-card"><div data-brush-reveal class="rail-illustration project-art"><span>⌄ Studio.sln</span><span>　⌄ Studio</span><span>　　▱ Views</span><span>　　 ◇ MainPage.xaml</span><span>　　 ◇ Settings.xaml</span><span>　　▱ ViewModels</span><span class="rail-highlight">+ Add item</span></div><h3 data-en="Project and solution">Projeto e solução</h3><p data-en="Create WinUI projects, add pages, manage dependencies and navigate large solutions.">Crie projetos WinUI, adicione páginas, gerencie dependências e navegue por soluções grandes.</p><a href="learning.html#project" data-en="Learn the workflow">Aprender o fluxo</a></article>
+<article class="rail-card"><div data-brush-reveal class="rail-illustration code-art"><span><em>1</em> &lt;Grid&gt;</span><span><em>2</em>　&lt;Button Content="Save"</span><span><em>3</em>　　Click="OnSave"/&gt;</span><span><em>4</em> &lt;/Grid&gt;</span><div class="code-suggestion">⌘ IntelliSense　OnSave</div></div><h3 data-en="Code and navigation">Código e navegação</h3><p data-en="Monaco, IntelliSense, Roslyn, quick fixes, formatting and solution-wide search.">Monaco, IntelliSense, Roslyn, correções rápidas, formatação e pesquisa na solução.</p><a href="learning.html#code" data-en="Learn the editor">Aprender o editor</a></article>
+<article class="rail-card"><div data-brush-reveal class="rail-illustration flow-art"><div>Home.xaml</div><span>↓　Click</span><div>Settings.xaml</div><span>↓</span><div>Preview</div></div><h3 data-en="Prototypes and flows">Protótipos e fluxos</h3><p data-en="Connect pages, test navigation, simulate REST data, and generate C# from flows.">Conecte páginas, teste navegação, simule dados REST e gere C# a partir dos fluxos.</p><a href="learning.html#prototype" data-en="Learn prototyping">Aprender prototipagem</a></article>
+<article class="rail-card"><div data-brush-reveal class="rail-illustration git-art"><span>Changes / MainPage.xaml</span><del>− Margin="4"</del><ins>+ Margin="16"</ins><span class="rail-highlight">✓ Review diff</span><span>Visual history　01 → 02</span></div><h3 data-en="Version and recovery">Versões e recuperação</h3><p data-en="Visual history, Git changes, external edits, backups and folder-based co-editing.">Histórico visual, alterações Git, edições externas, backups e coedição por pasta.</p><a href="learning.html#versions" data-en="Learn versioning">Aprender versionamento</a></article>
+<article class="rail-card"><div data-brush-reveal class="rail-illustration component-art"><div class="component-grid"><span>✳</span><span>◈</span><span>▤</span><span>▣</span></div><div><i></i><i></i><i></i><i></i></div><span>Resources / Components</span></div><h3 data-en="A reusable design system">Design system reutilizável</h3><p data-en="SVG, Fluent icons, resources, layouts, reusable components and shared catalogs.">SVG, ícones Fluent, recursos, layouts, componentes reutilizáveis e catálogos compartilhados.</p><a href="learning.html#system" data-en="Learn design systems">Aprender design system</a></article>
+<article class="rail-card"><div data-brush-reveal class="rail-illustration build-art"><span>Build / ARM64</span><span>✓ Restore</span><span>✓ Compile</span><span>✓ Validate</span><div class="package-icon">MSIX</div></div><h3 data-en="Build and distribute">Compile e distribua</h3><p data-en="Build, run, debug, inspect errors and package signed MSIX applications.">Compile, execute, depure, investigue erros e empacote aplicativos MSIX assinados.</p><a href="learning.html#build" data-en="Learn distribution">Aprender distribuição</a></article></div></section>
+<section class="ai-section wrap" id="inteligencia">
+<div class="section-intro" data-brush-heading><h2 data-en="Intelligence that<br>works with you.">Inteligência que<br>trabalha com você.</h2><p data-en="Optional, configurable and always under your control. Use local models or APIs and review every change before applying it.">Opcional, configurável e sempre sob seu controle. Use modelos locais ou APIs e revise cada alteração antes de aplicá-la.</p></div>
+<div class="ai-grid">
+<article class="ai-card reveal"><div class="ai-copy"><div class="feature-icon"><svg><use href="#spark"/></svg></div><h3 data-en="AI assistant">Assistente de IA</h3><p data-en="Generate pages, styles, animations and refactor code with context from your own project.">Gere páginas, estilos, animações e refatore código com o contexto do seu próprio projeto.</p></div><img class="theme-image" src="assets/assistente-dark.svg" data-dark="assets/assistente-dark.svg" data-light="assets/assistente-light.svg" data-dark-en="assets/assistente-dark-en.svg" data-light-en="assets/assistente-light-en.svg" alt="Assistente de IA no Pincel" loading="lazy" width="620" height="560"><div class="provider-list"><span>Ollama</span><span>LM Studio</span><span>ONNX</span><span>OpenRouter</span><span>OpenAI</span><span data-en="+ more">+ outros</span></div></article>
+<article class="ai-card reveal"><div class="ai-copy"><div class="feature-icon"><svg><use href="#check"/></svg></div><h3 data-en="Design advisor">Consultor de design</h3><p data-en="Analyze spacing, hierarchy, alignment and accessibility with actionable feedback. Nothing changes without your approval.">Analise espaçamento, hierarquia, alinhamento e acessibilidade com orientações práticas. Nada muda sem a sua aprovação.</p></div><img class="theme-image" src="assets/consultor-dark.svg" data-dark="assets/consultor-dark.svg" data-light="assets/consultor-light.svg" data-dark-en="assets/consultor-dark-en.svg" data-light-en="assets/consultor-light-en.svg" alt="Consultor de design e notas de qualidade" loading="lazy" width="620" height="560"><div class="provider-list"><span>WCAG</span><span data-en="Alignment">Alinhamento</span><span data-en="Responsiveness">Responsividade</span></div></article>
+</div>
+<div class="privacy-strip"><span class="privacy-icon">◇</span><div><h3 data-en="Your project, your choice.">Seu projeto, suas escolhas.</h3><p data-en="Pincel works offline. External AI providers are optional, with encrypted API keys and review of the data to be sent.">O Pincel funciona offline. Provedores externos de IA são opcionais, com chaves de API cifradas e revisão dos dados a enviar.</p></div><a href="https://github.com/Axchys/Pincel-WinUI3#privacidade" class="sub-link"><span data-en="Privacy details">Sobre privacidade</span><svg><use href="#external"/></svg></a></div>
+</section>
+<section class="learning-banner wrap"><div class="learning-cover"><div><span class="learning-word">Pincel <span>Learning</span></span><h2 data-en="Master your<br>creative workspace.">Domine seu<br>espaço de criação.</h2><p data-en="Learn directly in the app. Follow guided lessons, practice with your own project and track your progress at your own pace.">Aprenda diretamente no aplicativo. Siga aulas guiadas, pratique com seu próprio projeto e acompanhe seu progresso no seu ritmo.</p><a href="learning.html" class="button primary"><span data-en="Start learning">Começar a aprender</span><svg><use href="#arrow"/></svg></a></div><div data-brush-reveal class="learning-preview"><div class="learning-preview-header"><span>Learning</span><span>0.6.1</span></div><div class="lesson-preview active"><span>01</span><div><b data-en="Your first project">Seu primeiro projeto</b><small data-en="Start here">Comece aqui</small></div><span>→</span></div><div class="lesson-preview"><span>02</span><div><b data-en="Visual designer">Designer visual</b><small data-en="Practice on the canvas">Pratique na prancheta</small></div><span>→</span></div><div class="lesson-preview"><span>03</span><div><b data-en="Animation and prototyping">Animação e prototipagem</b><small data-en="Bring it to life">Dê vida à interface</small></div><span>→</span></div><div class="learning-preview-line"></div></div></div></section>
+<section class="download-section wrap" id="download">
+<div class="download-panel">
+<div class="download-left"><img src="assets/pincel.svg" alt="Pincel" width="94" height="94"><h2 data-en="Your next idea<br>starts here.">Sua próxima ideia<br>começa aqui.</h2><p data-en="Pincel 0.6.1 for Windows 11. Choose the installer for your processor.">Pincel 0.6.1 para Windows 11. Escolha o instalador para seu processador.</p></div>
+<div class="download-right">
+<a class="arch" href="https://github.com/Axchys/Pincel-WinUI3/releases/latest"><div><strong>Windows x64</strong><small>Intel / AMD</small></div><svg><use href="#icon-download"/></svg></a>
+<a class="arch" href="https://github.com/Axchys/Pincel-WinUI3/releases/latest"><div><strong>Windows ARM64</strong><small>Snapdragon</small></div><svg><use href="#icon-download"/></svg></a>
+<p class="download-note" data-en="Both links open GitHub Releases. The installer is currently unsigned; Windows may show a warning.">Ambos os links abrem o GitHub Releases. O instalador ainda não é assinado digitalmente; o Windows pode exibir um aviso.</p>
+<a href="https://github.com/Axchys/Pincel-WinUI3#instalar" class="sub-link"><span data-en="Installation guide and requirements">Guia de instalação e requisitos</span><svg><use href="#external"/></svg></a>
+</div></div>
+<div class="faq"><h2 data-en="Good to know.">Vale saber.</h2><div>
+<details><summary data-en="Do I need an internet connection?">Preciso estar conectado à internet?</summary><p data-en="No. The visual designer and editor work locally. You only need an internet connection for online AI providers or downloads that your project needs.">Não. O designer visual e o editor funcionam localmente. A internet é necessária para provedores de IA online ou downloads de dependências do seu projeto.</p></details>
+<details><summary data-en="Does Pincel replace Visual Studio?">O Pincel substitui o Visual Studio?</summary><p data-en="It complements your workflow. To build and run WinUI projects, install the .NET 10 SDK and Visual Studio 2026 with the Windows app development workload.">Ele complementa seu fluxo de trabalho. Para compilar e executar projetos WinUI, instale o SDK .NET 10 e o Visual Studio 2026 com a carga de trabalho de desenvolvimento de aplicativos Windows.</p></details>
+<details><summary data-en="Where can I report a bug or suggest a feature?">Onde posso reportar um erro ou sugerir um recurso?</summary><p><span data-en="Use the project's issue tracker on GitHub.">Use a área de issues do projeto no GitHub.</span> <a href="https://github.com/Axchys/Pincel-WinUI3/issues" data-en="Open issues">Abrir issues</a>.</p></details>
+</div></div>
+</section>
+</main>
+<footer class="footer wrap">
+<section class="brush-signature" id="brush-signature" aria-label="Pincel">
+  <div class="signature-brandline"><span>AXCHYS</span><span>WINUI 3 / XAML</span></div>
+  <div class="signature-body paint-layout">
+    <div class="paint-intro">
+      <div class="signature-word" aria-label="Pincel"><span>Pincel<span class="signature-dot">.</span></span></div>
+      <h2 data-en="Your turn.">Agora é sua vez.</h2>
+      <p data-en="Grab the brush and drag it onto the canvas. Leave your own mark.">Segure o pincel e arraste até a tela. Deixe a sua marca.</p>
+      <div class="signature-motion" id="footer-brush-dock">
+        <button type="button" id="paint-grab" aria-label="Segurar o pincel" aria-describedby="paint-help"><img class="brush-fallback" src="assets/pincel.svg" alt="" width="180" height="180"></button>
+      </div>
+      <span class="paint-grab-label" data-en="Click and drag">Clique e arraste</span>
+    </div>
+    <div class="paint-studio">
+      <div class="paint-toolbar">
+        <div class="paint-colors" role="group" aria-label="Cores">
+          <button type="button" class="paint-color" style="--paint-color:#7950df" data-paint-color="#7950df" aria-label="Roxo" aria-pressed="true"></button>
+          <button type="button" class="paint-color" style="--paint-color:#e9699d" data-paint-color="#e9699d" aria-label="Rosa" aria-pressed="false"></button>
+          <button type="button" class="paint-color" style="--paint-color:#f4ab55" data-paint-color="#f4ab55" aria-label="Laranja" aria-pressed="false"></button>
+          <button type="button" class="paint-color" style="--paint-color:#23232b" data-paint-color="#23232b" aria-label="Preto" aria-pressed="false"></button>
+          <button type="button" class="paint-color" style="--paint-color:#40a098" data-paint-color="#40a098" aria-label="Verde" aria-pressed="false"></button>
+        </div>
+        <label class="paint-size"><span data-en="Size">Espessura</span><input id="paint-size" type="range" min="4" max="54" value="24" aria-label="Espessura do pincel"></label>
+      </div>
+      <div class="paint-paper">
+        <canvas id="paint-canvas" width="1440" height="900" tabindex="0" aria-label="Tela de pintura" aria-describedby="paint-help"></canvas>
+        <div class="paint-empty" aria-hidden="true"><span data-en="A blank canvas.">Uma tela em branco.</span><small data-en="Make it yours.">Faça dela sua.</small></div>
+        <div class="paint-keyboard-cursor" aria-hidden="true"></div>
+      </div>
+      <div class="paint-toolbar paint-actions">
+        <button type="button" id="paint-undo" disabled><span aria-hidden="true">↶</span> <span data-en="Undo">Desfazer</span></button>
+        <button type="button" id="paint-clear" disabled><span data-en="Clear">Limpar</span></button>
+        <button type="button" id="paint-save" disabled><svg aria-hidden="true"><use href="#icon-download"/></svg><span data-en="Save PNG">Salvar PNG</span></button>
+      </div>
+      <p id="paint-help" class="paint-help" data-en="Draw with the mouse or touch. Keyboard: arrows move, space starts or stops a stroke.">Pinte com o mouse ou toque. Teclado: setas movem, espaço inicia ou encerra o traço.</p>
+    </div>
+  </div>
+  <div class="signature-bottom">
+    <span data-en="From the first stroke to the final detail.">Do primeiro traço ao último detalhe.</span>
+    <button type="button" id="signature-replay" class="signature-replay"><svg aria-hidden="true"><use href="#refresh"/></svg><span data-en="Replay animation">Reproduzir animação</span></button>
+  </div>
+</section>
+<div class="footer-top"><div><a class="brand" href="#main"><img src="assets/pincel.svg" alt="" width="34" height="34"><span>Pincel<span class="brand-dot">.</span></span></a><p data-en="A project by Axchys.">Um projeto da Axchys.</p></div><div class="footer-links"><a href="learning.html">Learning</a><a href="https://github.com/Axchys/Pincel-WinUI3">GitHub <svg><use href="#external"/></svg></a><a href="https://github.com/Axchys/Pincel-WinUI3/releases" data-en="Releases">Versões</a><a href="https://github.com/Axchys/Pincel-WinUI3/issues" data-en="Support">Suporte</a><button id="motion-open" type="button" data-en="Brand animation">Animação da marca</button></div></div><div class="footer-bottom"><span>© 2026 Axchys.</span><span data-en="Made for Windows.">Feito para Windows.</span></div></footer>
+<dialog id="motion-dialog" aria-labelledby="motion-title"><div class="dialog-head"><h2 id="motion-title" data-en="The Pincel mark">A marca Pincel</h2><button id="motion-close" class="icon-button" type="button" aria-label="Fechar"><svg><use href="#close"/></svg></button></div><iframe id="motion-frame" title="Animação do Pincel" sandbox="allow-scripts"></iframe></dialog>
+</body>
+</html>

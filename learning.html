@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#111112"><meta name="description" content="Aprenda a usar o Pincel 0.6.1, do primeiro projeto a recursos avançados, com aulas práticas passo a passo."><title>Pincel Learning</title>
+<link rel="icon" href="assets/favicon.ico"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="learning.css"><link rel="stylesheet" href="light.css">
+<script>try{let t=localStorage.getItem('pincel-theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch{}</script>
+<script src="lessons.js" defer></script><script src="learning.js" defer></script>
+</head>
+<body class="learning-body">
+<a href="#learn-main" class="skip" data-i="skip">Ir ao conteúdo</a>
+<header class="learn-header"><div class="learn-nav">
+<a class="brand" href="index.html"><img src="assets/pincel.svg" alt="" width="33" height="33"><span>Pincel<span class="brand-dot">.</span></span></a><a href="learning.html" class="learn-brand">Learning</a>
+<div class="learn-nav-actions"><a href="index.html" class="web-link" data-i="site">Site do Pincel</a><button type="button" id="learn-lang" aria-label="Switch to English">EN ↗</button><button type="button" id="learn-theme" aria-label="Alternar tema">☼</button></div>
+</div></header>
+<main class="learn-main" id="learn-main">
+<section class="learn-hero" id="learn-overview">
+<div class="learn-hero-content"><span class="learn-version">Pincel 0.6.1</span><h1 data-i="hero">Aprenda criando.</h1><p data-i="intro">Da primeira janela ao aplicativo completo. Escolha uma trilha, siga as etapas dentro do Pincel e aprenda no seu ritmo.</p><div class="learn-start"><button type="button" class="button primary" id="continue-course" data-i="start">Começar primeira aula →</button><a href="#courses" class="button outline" data-i="browse">Explorar trilhas</a></div></div>
+<div class="progress-card"><span data-i="progress">Seu progresso</span><strong id="progress-count">0%</strong><div class="progress-bar"><i id="progress-fill"></i></div><p id="progress-caption" aria-live="polite"></p><div class="progress-stat"><div><strong id="finished-count">0</strong><span data-i="finished">Aulas concluídas</span></div><div><strong id="step-count">0</strong><span data-i="stepsDone">Etapas concluídas</span></div></div></div>
+</section>
+<section id="courses" class="course-section"><div class="course-heading"><div><h2 data-i="courses">Trilhas de aprendizado</h2><p id="course-count"></p></div><label class="course-search"><span aria-hidden="true">⌕</span><input id="course-search" type="search" placeholder="Pesquisar uma aula…" aria-label="Pesquisar aulas"></label></div><div id="filter-row" class="filter-row"><button type="button" data-filter="all" aria-pressed="true" data-i="all">Todas</button><button type="button" data-filter="pending" aria-pressed="false" data-i="pending">A fazer</button><button type="button" data-filter="complete" aria-pressed="false" data-i="complete">Concluídas</button></div><div class="course-grid" id="course-grid"></div></section>
+<section id="lesson-view" class="lesson-view" hidden>
+<aside class="lesson-side"><button type="button" class="back-button" id="back-courses" data-i="back">← Todas as trilhas</button><label class="lesson-search"><span>⌕</span><input id="lesson-search" type="search" placeholder="Buscar na trilha…" aria-label="Buscar na trilha"></label><nav id="lesson-nav" aria-label="Aulas"></nav></aside>
+<article class="lesson-content"><div class="lesson-breadcrumb"><button type="button" id="mobile-back" data-i="back">← Todas as trilhas</button><span id="lesson-crumb"></span></div><div class="lesson-heading"><div><span id="lesson-kicker"></span><h1 id="lesson-title"></h1><p id="lesson-goal"></p></div><span id="lesson-status" class="lesson-status"></span></div>
+<div id="lesson-visual" class="lesson-visual" hidden><img id="lesson-image" alt="" width="620" height="560"><div><strong data-i="visualTitle">Veja a ferramenta.</strong><p data-i="visualText">Ilustração do recurso. Execute as etapas abaixo no seu aplicativo.</p></div></div>
+<div class="lesson-steps-head"><h2 data-i="practice">Pratique no Pincel</h2><span id="lesson-step-count"></span></div><div id="lesson-steps"></div>
+<div class="lesson-done"><div><strong data-i="doneQuestion">Concluiu a prática?</strong><p data-i="doneHint">Marque a aula como concluída após executar as etapas no aplicativo.</p></div><button type="button" id="complete-lesson" class="button primary"></button></div>
+<div class="lesson-pagination"><button type="button" id="previous-lesson" class="button outline"></button><button type="button" id="next-lesson" class="button outline"></button></div></article>
+</section>
+</main>
+<footer class="learning-footer"><span>© 2026 Axchys · Pincel Learning</span><span data-i="local">Progresso salvo neste navegador.</span><a href="https://github.com/Axchys/Pincel-WinUI3/releases/latest" data-i="download">Baixar Pincel ↗</a></footer>
+<noscript><p style="padding:40px">Ative o JavaScript para acessar as aulas e registrar o progresso. / Enable JavaScript to access lessons and track progress.</p></noscript>
+</body>
+</html>

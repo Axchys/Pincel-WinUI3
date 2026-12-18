@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pincel — animação C</title>
+<meta name="claude:search" content="Terceira opção de animação de abertura do ícone do Pincel, misturando as duas anteriores no estilo das telas de carregamento da Microsoft. O pincel se monta em pé no centro, peça por peça, a partir de um quadradinho roxo; recua inclinando para pegar impulso e volta pintando uma pincelada larga em degradê, fica em pé com cerdas moles que balançam e um reflexo atravessa o ícone; no fim se desmonta e recomeça. Fundo quase preto, com botões para repetir, pausar e alternar para fundo claro.">
+<style>
+  :root { --bg:#1f1f1f; --fg:#8d8d8d; --btn:#2a2a2a; --btn-h:#333; }
+  body.light { --bg:#f3f3f3; --fg:#7a7a7a; --btn:#e9e9e9; --btn-h:#e0e0e0; }
+  * { box-sizing:border-box; }
+  html,body { margin:0; height:100%; }
+  body {
+    background:var(--bg); color:var(--fg);
+    font-family:"Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,sans-serif;
+    display:grid; place-items:center; overflow:hidden;
+    transition:background .35s ease;
+  }
+  #stage { width:clamp(110px, 22vmin, 220px); aspect-ratio:1; }
+  #stage svg { width:100%; height:100%; display:block; overflow:visible; }
+  .brand {
+    position:fixed; left:0; right:0; bottom:28px; text-align:center;
+    font-size:13px; letter-spacing:.02em; display:flex; gap:7px; justify-content:center; align-items:center;
+    opacity:.85;
+  }
+  .brand svg { width:14px; height:14px; }
+  .controls { position:fixed; top:14px; right:14px; display:flex; gap:6px; opacity:.55; transition:opacity .2s; }
+  .controls:hover { opacity:1; }
+  .controls button {
+    width:32px; height:32px; border:0; border-radius:8px; background:var(--btn); color:var(--fg);
+    display:grid; place-items:center; cursor:pointer; padding:0;
+  }
+  .controls button:hover { background:var(--btn-h); }
+  .controls svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+</style>
+</head>
+<body>
+
+<div class="controls">
+  <button id="bReplay" title="Repetir"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.3-5.6"/><path d="M4 4v4.5h4.5"/></svg></button>
+  <button id="bPause" title="Pausar / continuar"><svg viewBox="0 0 24 24" id="icoPause"><path d="M9 5v14M15 5v14"/></svg></button>
+  <button id="bTheme" title="Fundo claro / escuro"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></button>
+</div>
+
+<div id="stage">
+<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-label="Pincel">
+  <defs>
+    <linearGradient id="cabo" x1="205" y1="30" x2="310" y2="196" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#dcbcff"/><stop offset="0.5" stop-color="#9264fb"/><stop offset="1" stop-color="#4a20c4"/></linearGradient>
+    <linearGradient id="virola" x1="80" y1="176" x2="432" y2="288" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#8f66ff"/><stop offset="0.5" stop-color="#5c2fe0"/><stop offset="1" stop-color="#2f0d98"/></linearGradient>
+    <linearGradient id="tras" x1="288" y1="360" x2="432" y2="428" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5a1cba"/><stop offset="0.45" stop-color="#8f38e8"/><stop offset="1" stop-color="#c96cfb"/></linearGradient>
+    <linearGradient id="cerdas" x1="100" y1="482" x2="422" y2="288" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ffb13d"/><stop offset="0.33" stop-color="#ff8a78"/><stop offset="0.62" stop-color="#ee62cf"/><stop offset="1" stop-color="#a04df5"/></linearGradient>
+    <radialGradient id="luz" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(90 358) rotate(25) scale(200 120)"><stop offset="0" stop-color="#ffe9b8" stop-opacity="0.65"/><stop offset="1" stop-color="#ffe9b8" stop-opacity="0"/></radialGradient>
+    <linearGradient id="sheenGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="0.5" stop-color="#fff" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <!-- cor do rastro: do roxo das cerdas (início) ao laranja da ponta (fim) -->
+    <linearGradient id="trailGrad" gradientUnits="userSpaceOnUse" x1="-230" y1="470" x2="200" y2="470">
+      <stop offset="0" stop-color="#a04df5"/><stop offset="0.4" stop-color="#ee62cf"/><stop offset="0.75" stop-color="#ff8a78"/><stop offset="1" stop-color="#ffb13d"/>
+    </linearGradient>
+
+    <path id="pCabo" d="M256 20C288 20 313 46 313 78V132C313 158 331 176 357 176V196H155V176C181 176 199 158 199 132V78C199 46 224 20 256 20Z"/>
+    <path id="pTras" d="M238 287H432V356C432 396 400 428 360 428H238Z"/>
+    <path id="pCerdas" d="M80 287H432C432 324 404 350 368 350H346C314 350 288 376 288 408V412C288 456 252 492 208 492H164C118 492 80 454 80 408Z"/>
+    <path id="pVirola" d="M140 176H372C405.1 176 432 202.9 432 236V288H80V236C80 202.9 106.9 176 140 176Z"/>
+    <clipPath id="clipTop"><rect x="-100" y="-300" width="712" height="536"/></clipPath>
+    <clipPath id="clipBottom"><rect x="-100" y="246" width="712" height="500"/></clipPath>
+    <clipPath id="clipIcon"><use href="#pCabo"/><use href="#pTras"/><use href="#pCerdas"/><use href="#pVirola"/></clipPath>
+  </defs>
+
+  <g id="trail"></g>
+
+  <g id="brush">
+    <g id="squash">
+      <g clip-path="url(#clipTop)"><g id="gCabo"><g id="caboG"><use href="#pCabo" fill="url(#cabo)"/></g></g></g>
+      <g clip-path="url(#clipBottom)">
+        <g id="gTras"><path id="trasP" fill="url(#tras)" d="M238 287H432V356C432 396 400 428 360 428H238Z"/></g>
+        <g id="gCerdas">
+          <path id="cerdasP" fill="url(#cerdas)" d="M80 287H432C432 324 404 350 368 350H346C314 350 288 376 288 408V412C288 456 252 492 208 492H164C118 492 80 454 80 408Z"/>
+          <path id="luzLayer" fill="url(#luz)" d="M80 287H432C432 324 404 350 368 350H346C314 350 288 376 288 408V412C288 456 252 492 208 492H164C118 492 80 454 80 408Z"/>
+        </g>
+      </g>
+      <path id="virolaShape" fill="url(#virola)"/>
+      <g clip-path="url(#clipIcon)">
+        <rect id="sheen" x="-90" y="-60" width="180" height="640" fill="url(#sheenGrad)" opacity="0"/>
+      </g>
+    </g>
+  </g>
+</svg>
+</div>
+
+<div class="brand">
+  <svg viewBox="0 0 512 512"><use href="#pCabo" fill="url(#cabo)"/><use href="#pTras" fill="url(#tras)"/><use href="#pCerdas" fill="url(#cerdas)"/><use href="#pVirola" fill="url(#virola)"/></svg>
+  <span>Pincel</span>
+</div>
+
+<script>
+(() => {
+  // ---------- easings ----------
+  const clamp01 = x => x < 0 ? 0 : x > 1 ? 1 : x;
+  const clamp = (x, a, b) => x < a ? a : x > b ? b : x;
+  const spring = (p, freq = 1.15, damp = 6.2) => {
+    if (p <= 0) return 0; if (p >= 1) return 1;
+    const v = 1 - Math.exp(-damp * p) * Math.cos(2 * Math.PI * freq * p);
+    const end = 1 - Math.exp(-damp) * Math.cos(2 * Math.PI * freq);
+    return v + (1 - end) * p;
+  };
+  const springSoft = p => spring(p, 0.9, 7.5);
+  const springWobble = p => spring(p, 1.1, 6.4);   // assenta firme, com um leve balanço
+  const outCubic = p => 1 - Math.pow(1 - p, 3);
+  const inOutSine = p => -(Math.cos(Math.PI * p) - 1) / 2;
+  const inBack = p => { const c = 1.4; return (c + 1) * p * p * p - c * p * p; };
+  const inCubic = p => p * p * p;
+  const inOutCubic = p => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+  const outExpo = p => p >= 1 ? 1 : 1 - Math.pow(2, -10 * p);
+
+  function track(t, keys) {
+    if (t <= keys[0][0]) return keys[0][1];
+    for (let i = 1; i < keys.length; i++) {
+      const [t1, v1, e] = keys[i];
+      if (t <= t1) {
+        const [t0, v0] = keys[i - 1];
+        const p = clamp01((t - t0) / (t1 - t0));
+        return v0 + (v1 - v0) * (e || (x => x))(p);
+      }
+    }
+    return keys[keys.length - 1][1];
+  }
+
+  const $ = id => document.getElementById(id);
+  const elBrush = $("brush"), elSquash = $("squash"), elCabo = $("caboG"),
+        elCerdasP = $("cerdasP"), elTrasP = $("trasP"), elVirola = $("virolaShape"),
+        elGCabo = $("gCabo"), elGTras = $("gTras"), elGCerdas = $("gCerdas"),
+        elLuz = $("luzLayer"), elSheen = $("sheen"), elTrail = $("trail");
+
+  // ---------- linha do tempo (segundos) ----------
+  // 1) monta em pé, no centro (como a opção A)
+  // 2) ainda assentando, levanta e recua para a esquerda inclinando (pega impulso)
+  // 3) encosta e pinta de volta até o centro, ficando em pé (como a B)
+  // 4) a pincelada é puxada para dentro do pincel, brilho   5) desmonta no centro (como a A)
+  const S = 74;                          // tamanho do quadradinho inicial
+  const WIND = 1.22, TOUCH = 1.86, IN1 = 2.90;
+  const OUT0 = IN1 + 2.25, LOOP = OUT0 + 1.15;
+  const BACK_X = -430;
+
+  function pose(t) {
+    const dx  = track(t, [[WIND, 0], [TOUCH, BACK_X, inOutSine], [IN1, 0, inOutCubic]]);
+    const dy  = track(t, [[WIND, 0], [WIND + 0.3, -34, outCubic], [TOUCH, 0, inCubic],
+                          [TOUCH + 0.4, 10, inOutSine], [IN1, 0, inOutSine]]);
+    const rot = track(t, [[WIND, 0], [TOUCH, 36, inOutSine], [TOUCH + 0.4, 31, inOutSine], [IN1 + 0.3, 0, springWobble]]);
+    return { dx, dy, rot, sc: 1, op: 1 };
+  }
+
+  // virola: retângulo com cantos animados (nasce como quadradinho arredondado)
+  const VX = 256, VY = 232;
+  function virolaPath(w, h, rt, rb) {
+    if (w < 0.5 || h < 0.5) return "M0 0Z";
+    rt = Math.min(rt, w / 2, h / 2);
+    rb = Math.max(0, Math.min(rb, w / 2, h - rt));
+    const x0 = VX - w / 2, x1 = VX + w / 2, y0 = VY - h / 2, y1 = VY + h / 2, k = 0.5523;
+    return `M${x0 + rt} ${y0}H${x1 - rt}` +
+      `C${x1 - rt + rt * k} ${y0} ${x1} ${y0 + rt - rt * k} ${x1} ${y0 + rt}V${y1 - rb}` +
+      (rb > 0 ? `C${x1} ${y1 - rb + rb * k} ${x1 - rb + rb * k} ${y1} ${x1 - rb} ${y1}` : "") +
+      `H${x0 + rb}` +
+      (rb > 0 ? `C${x0 + rb - rb * k} ${y1} ${x0} ${y1 - rb + rb * k} ${x0} ${y1 - rb}` : "") +
+      `V${y0 + rt}C${x0} ${y0 + rt - rt * k} ${x0 + rt - rt * k} ${y0} ${x0 + rt} ${y0}Z`;
+  }
+
+  // montagem e desmontagem das peças (dentro do pincel)
+  function assemble(t) {
+    const w = track(t, [[0.05, 0], [0.42, S, spring], [0.50, S], [1.10, 352, spring],
+                        [OUT0 + 0.22, 352], [OUT0 + 0.52, S, inCubic], [OUT0 + 0.72, 0, inBack]]);
+    const h = track(t, [[0.05, 0], [0.42, S, spring], [0.44, S], [0.98, 112, spring],
+                        [OUT0 + 0.22, 112], [OUT0 + 0.50, S, inCubic], [OUT0 + 0.72, 0, inBack]]);
+    const rt = track(t, [[0.44, 22], [1.05, 60, outCubic], [OUT0 + 0.25, 60], [OUT0 + 0.5, 22, inCubic]]);
+    const rb = track(t, [[0.44, 22], [0.92, 0, outCubic], [OUT0 + 0.25, 0], [OUT0 + 0.5, 22, inCubic]]);
+    elVirola.setAttribute("d", virolaPath(w, h, rt, rb));
+
+    const cy = track(t, [[0.62, 240], [1.25, 0, outExpo], [OUT0 - 0.04, 0], [OUT0 + 0.22, 240, inCubic]]);
+    elGCabo.setAttribute("transform", `translate(0 ${cy.toFixed(2)})`);
+    elGCabo.style.visibility = (t >= 0.62 && t <= OUT0 + 0.22) ? "visible" : "hidden";
+
+    const sy = track(t, [[0.74, 0], [1.44, 1, spring], [OUT0, 1], [OUT0 + 0.26, 0, inBack]]);
+    const sx = track(t, [[0.74, 0.86], [1.44, 1, springSoft], [OUT0, 1], [OUT0 + 0.26, 0.9, inCubic]]);
+    elGCerdas.setAttribute("transform",
+      `translate(256 287) scale(${sx.toFixed(4)} ${Math.max(0, sy).toFixed(4)}) translate(-256 -287)`);
+
+    const ty = track(t, [[0.90, -200], [1.56, 0, spring], [OUT0 - 0.02, 0], [OUT0 + 0.22, -200, inBack]]);
+    const tx = track(t, [[0.90, -36], [1.56, 0, springSoft], [OUT0 - 0.02, 0], [OUT0 + 0.22, -30, inCubic]]);
+    elGTras.setAttribute("transform", `translate(${tx.toFixed(2)} ${ty.toFixed(2)})`);
+    elGTras.style.visibility = (t >= 0.90 && t <= OUT0 + 0.22) ? "visible" : "hidden";
+  }
+  // ponta das cerdas (no desenho original) — é ela que "pinta" o rastro e serve de pivô
+  const TIP = new DOMPoint(196, 470);
+  const poseMatrix = q => new DOMMatrix()
+    .translate(TIP.x + q.dx, TIP.y + q.dy).rotate(q.rot).scale(q.sc).translate(-TIP.x, -TIP.y);
+
+
+  // ---------- pincel flexível ----------
+  // Contornos das cerdas em cúbicas absolutas (as retas viram cúbicas) para poderem curvar.
+  const third = (a, b) => [a[0] + (b[0] - a[0]) / 3, a[1] + (b[1] - a[1]) / 3,
+                           a[0] + 2 * (b[0] - a[0]) / 3, a[1] + 2 * (b[1] - a[1]) / 3, b[0], b[1]];
+  function shape(start, segs) {
+    let cur = start; const out = [];
+    for (const g of segs) {
+      if (g[0] === "L") { out.push(third(cur, [g[1], g[2]])); cur = [g[1], g[2]]; }
+      else { out.push(g.slice(1)); cur = [g[5], g[6]]; }
+    }
+    return { start, out };
+  }
+  const CERDAS = shape([80, 287], [["L", 432, 287], ["C", 432, 324, 404, 350, 368, 350], ["L", 346, 350],
+    ["C", 314, 350, 288, 376, 288, 408], ["L", 288, 412], ["C", 288, 456, 252, 492, 208, 492], ["L", 164, 492],
+    ["C", 118, 492, 80, 454, 80, 408], ["L", 80, 348], ["L", 80, 287]]);
+  const TRAS = shape([238, 287], [["L", 432, 287], ["L", 432, 356], ["C", 432, 396, 400, 428, 360, 428],
+    ["L", 238, 428], ["L", 238, 360], ["L", 238, 287]]);
+
+  // curva as cerdas: nada na virola (y=287), cada vez mais até a ponta (y=492)
+  function bendD(sh, bend, spread, press) {
+    const f = (x, y) => {
+      const u = Math.max(0, (y - 287) / 205);
+      return `${(x + bend * u * u + spread * (x - 196) * u).toFixed(1)} ${(y - 0.0011 * bend * bend * u * u - press * u).toFixed(1)}`;
+    };
+    let d = "M" + f(sh.start[0], sh.start[1]);
+    for (const c of sh.out) d += "C" + f(c[0], c[1]) + " " + f(c[2], c[3]) + " " + f(c[4], c[5]);
+    return d + "Z";
+  }
+
+  // Física simples, calculada uma vez: as cerdas são arrastadas pelo movimento da virola e
+  // balançam um pouco quando ele para. Cabo e virola continuam rígidos.
+  const SIM_DT = 1 / 240, BASE = new DOMPoint(256, 300);
+  let SIM = null;
+  function buildSim() {
+    const n = Math.ceil(LOOP / SIM_DT) + 2, bend = new Float32Array(n);
+    const wB = 2 * Math.PI * 2.3, zB = 0.34, h = 1 / 240;
+    let b = 0, bv = 0;
+    const at = t => { const q = pose(t); return { p: BASE.matrixTransform(poseMatrix(q)), q }; };
+    for (let i = 0; i < n; i++) {
+      const t = i * SIM_DT, A = at(t - h), B = at(t + h);
+      const vx = (B.p.x - A.p.x) / (2 * h), vy = (B.p.y - A.p.y) / (2 * h);
+      const r = -(A.q.rot + B.q.rot) / 2 * Math.PI / 180, s = (A.q.sc + B.q.sc) / 2;
+      const lvx = (vx * Math.cos(r) - vy * Math.sin(r)) / s;     // velocidade no "chão" do pincel
+      const tb = clamp(-lvx * 0.05, -64, 64);
+      bv += (wB * wB * (tb - b) - 2 * zB * wB * bv) * SIM_DT; b += bv * SIM_DT;
+      bend[i] = b;
+    }
+    SIM = { bend };
+  }
+  const simAt = (arr, t) => {
+    const x = clamp(t, 0, LOOP) / SIM_DT, i = Math.floor(x), f = x - i;
+    return arr[i] * (1 - f) + arr[Math.min(arr.length - 1, i + 1)] * f;
+  };
+
+  function render(t) {
+    const q = pose(t);
+    const m = poseMatrix(q);
+    elBrush.setAttribute("transform", m.toString());
+    assemble(t);
+
+    // Encostada: as cerdas amassam contra a "tela" e voltam
+    const sq = track(t, [[IN1 - 0.05, 0], [IN1 + 0.1, 0.8, outCubic], [IN1 + 0.65, 0, spring]]);
+
+    // Cerdas flexíveis: curvam com o arrasto, abrem na encostada e balançam até parar
+    if (!SIM) buildSim();
+    const bend = simAt(SIM.bend, t), spread = 0.14 * sq, press = 24 * sq;
+    const dC = bendD(CERDAS, bend, spread, press);
+    elCerdasP.setAttribute("d", dC); elLuz.setAttribute("d", dC);
+    elTrasP.setAttribute("d", bendD(TRAS, bend * 0.9, spread, press));
+
+    // Rastro de tinta: amostra o caminho da ponta nos últimos instantes
+    drawStroke(t);
+
+    // Luz quente e reflexo
+    elLuz.setAttribute("opacity", track(t, [[IN1, 0], [IN1 + 0.6, 1, inOutSine], [OUT0, 1], [OUT0 + 0.2, 0]]).toFixed(3));
+    const sweep = (t0, dur) => {
+      const p = (t - t0) / dur;
+      if (p < 0 || p > 1) return null;
+      return { x: -140 + 800 * inOutSine(p), o: Math.sin(Math.PI * p) };
+    };
+    const s = sweep(IN1 + 0.55, 0.95) || sweep(IN1 + 1.75, 1.0);
+    if (s) {
+      elSheen.setAttribute("opacity", (0.75 * s.o).toFixed(3));
+      elSheen.setAttribute("transform", `translate(${s.x.toFixed(1)} 0) skewX(-18)`);
+    } else elSheen.setAttribute("opacity", "0");
+  }
+
+  // Pincelada: começa quando o pincel encosta, fica inteira um instante depois que ele
+  // para e então é puxada para dentro das cerdas (a cauda corre até a ponta).
+  function drawStroke(t) {
+    const a = TOUCH, b = IN1;
+    const head = Math.min(t, b);
+    const tail = track(t, [[IN1 + 0.2, a], [IN1 + 0.62, b, inOutCubic]]);
+    if (t < a || tail >= head - 0.004) { clearTrail(false); return; }
+    const N = 36, pts = [];
+    for (let i = 0; i <= N; i++) {
+      const ti = tail + (head - tail) * (i / N);
+      pts.push(TIP.matrixTransform(poseMatrix(pose(ti))));
+    }
+    // largura parecida com a das cerdas inclinadas; fina na cauda, cheia na ponta
+    const L = [], R = [];
+    const full = clamp01((b - a) > 0 ? (head - tail) / (b - a) : 0);
+    // a faixa segue a direção geral do traço (evita "dentes" onde o pincel desce para encostar)
+    let nx = -(pts[N].y - pts[0].y), ny = pts[N].x - pts[0].x;
+    { const n = Math.hypot(nx, ny) || 1; nx /= n; ny /= n; if (Math.hypot(nx, ny) < 0.5) { nx = 0; ny = 1; } }
+    // espessura conforme a distância percorrida (no início o pincel anda devagar)
+    const acc = [0];
+    for (let i = 1; i <= N; i++) acc.push(acc[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+    const total = acc[N] || 1;
+    for (let i = 0; i <= N; i++) {
+      const k = acc[i] / total, w = 15 + 29 * (1 - Math.pow(1 - k, 3)) * (0.6 + 0.4 * full);
+      const c = pts[i];
+      L.push(`${(c.x + nx * w).toFixed(1)} ${(c.y + ny * w).toFixed(1)}`);
+      R.push(`${(c.x - nx * w).toFixed(1)} ${(c.y - ny * w).toFixed(1)}`);
+    }
+    const hw = (15 + 29 * (0.6 + 0.4 * full)).toFixed(1);
+    trailIn.setAttribute("opacity", "1");
+    trailIn.innerHTML = `<path d="M${L.join("L")}A${hw} ${hw} 0 0 0 ${R[N]}L${R.reverse().join("L")}A15 15 0 0 0 ${L[0]}Z"/>`;
+  }
+  const trailIn = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  const trailOut = document.createElementNS("http://www.w3.org/2000/svg", "g");
+  for (const g of [trailIn, trailOut]) {
+    g.setAttribute("fill", "url(#trailGrad)");
+    elTrail.appendChild(g);
+  }
+  const clearTrail = exit => { (exit ? trailOut : trailIn).innerHTML = ""; };
+
+  // ---------- relógio ----------
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let start = performance.now(), paused = false, pausedAt = 0, raf = 0;
+  function frame(now) {
+    render(((now - start) / 1000) % LOOP);
+    raf = requestAnimationFrame(frame);
+  }
+  function play() { cancelAnimationFrame(raf); raf = requestAnimationFrame(frame); }
+  function replay() { start = performance.now(); if (paused) togglePause(); else play(); }
+  function togglePause() {
+    paused = !paused;
+    $("icoPause").innerHTML = paused ? '<path d="M8 5l11 7-11 7z"/>' : '<path d="M9 5v14M15 5v14"/>';
+    if (paused) { cancelAnimationFrame(raf); pausedAt = performance.now(); }
+    else { start += performance.now() - pausedAt; play(); }
+  }
+  $("bReplay").onclick = replay;
+  $("bPause").onclick = togglePause;
+  $("bTheme").onclick = () => document.body.classList.toggle("light");
+  if (new URLSearchParams(location.search).get("bg") === "light") document.body.classList.add("light");
+
+  window.__pincelAt = t => { cancelAnimationFrame(raf); paused = true; render(t); };
+
+  if (reduce) render(IN1 + 1.6); else play();
+})();
+</script>
+</body>
+</html>

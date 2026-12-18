@@ -1,0 +1,109 @@
+/* Light theme, fully light.
+   The demos, tool cards and Learning preview were built as dark "app
+   windows". On a light page they read as heavy black blocks, so in light
+   mode every one of them gets a soft light skin instead. Loaded last so it
+   wins over style.css / experience.css without touching their rules. */
+
+html[data-theme=light]{
+  --button:#cdc1fa;--button-ink:#271d4a;
+  --l-win:#fbfafc;--l-panel:#f4f3f7;--l-bar:#efeef3;--l-field:#e8e7ec;
+  --l-line:#e3e1e8;--l-text:#2c2a33;--l-soft:#625f6c;--l-faint:#8e8a98;
+  --l-select:#e7e1fb;--l-select-ink:#3d2c84;--l-purple:#6a50d0;
+}
+html[data-theme=light] .button.primary:hover,html[data-theme=light] .arch:hover{background:#c3b5f8}
+
+/* Designer mockup */
+html[data-theme=light] .editor{color-scheme:light;color:var(--l-text);background:var(--l-win);border-color:#dcd9e2;box-shadow:0 22px 50px #3a2f6a1f,0 0 0 1px #0000000a}
+html[data-theme=light] .editor-title{background:var(--l-bar);border-color:var(--l-line)}
+html[data-theme=light] .editor-project,html[data-theme=light] .window-controls{color:var(--l-faint)}
+html[data-theme=light] .editor-menubar{color:var(--l-soft);border-color:var(--l-line)}
+html[data-theme=light] .editor-run svg{fill:#3a9d62;stroke:#3a9d62}
+html[data-theme=light] .editor-tabs{background:var(--l-bar)}
+html[data-theme=light] .editor-tabs>span{color:var(--l-faint);border-color:var(--l-line)}
+html[data-theme=light] .editor-tabs .tab-on{background:var(--l-win);color:var(--l-text);border-top-color:#9a82f2}
+html[data-theme=light] .xml-icon{color:var(--l-purple)}
+html[data-theme=light] .explorer,html[data-theme=light] .properties{background:var(--l-panel);border-color:var(--l-line)}
+html[data-theme=light] .panel-title{color:var(--l-text);border-color:var(--l-line)}
+html[data-theme=light] .file-search{border-color:#dcd9e2;color:var(--l-faint);background:var(--l-win)}
+html[data-theme=light] .tree{color:#4a4753}
+html[data-theme=light] .selected-file{background:var(--l-select);color:var(--l-select-ink)}
+html[data-theme=light] .folder{color:#b39141}
+html[data-theme=light] .layers{border-color:var(--l-line)}
+html[data-theme=light] .prop-object,html[data-theme=light] .prop-section{border-color:var(--l-line)}
+html[data-theme=light] .prop-object svg{color:var(--l-purple)}
+html[data-theme=light] .prop-object small{color:var(--l-faint)}
+html[data-theme=light] .prop-section label{color:var(--l-soft)}
+html[data-theme=light] .prop-section input{background:#fff;border-color:#d9d6e0;color:var(--l-text)}
+html[data-theme=light] .swatch{border-color:#0000001a}
+html[data-theme=light] .swatch.active{outline-color:var(--l-purple)}
+html[data-theme=light] .alignment{color:var(--l-faint)}
+html[data-theme=light] .workspace{background:var(--l-panel)}
+html[data-theme=light] .canvas-head{background:var(--l-win);color:var(--l-faint);border-color:var(--l-line)}
+html[data-theme=light] .tool-active{background:var(--l-select);color:#4d35b0}
+html[data-theme=light] .canvas{background:var(--l-field)}
+html[data-theme=light] .ruler{background:var(--l-panel);color:var(--l-faint);border-color:#dcd9e2!important}
+html[data-theme=light] .artboard{background:#fff;box-shadow:0 4px 18px #2b244018}
+html[data-theme=light] .code-panel{background:var(--l-win);border-color:var(--l-line)}
+html[data-theme=light] .code-top{border-color:var(--l-line);color:var(--l-faint)}
+html[data-theme=light] .code-top span:first-child{color:var(--l-text)}
+html[data-theme=light] .code-top svg{color:var(--l-purple)}
+html[data-theme=light] .code-lines{color:#4a4753}
+html[data-theme=light] .code-lines em{color:#aaa6b3}
+html[data-theme=light] .syntax{color:#2e64b4}
+html[data-theme=light] .attr{color:#7a49d0}
+html[data-theme=light] .val{color:#a4561c}
+html[data-theme=light] .active-line{background:#f0ecfb}
+html[data-theme=light] .code-lines input{background:#e9e3fb;color:#a4561c;border-bottom-color:#9a82f2}
+html[data-theme=light] .editor-status{background:#ebe6fb;color:#4f408a}
+html[data-theme=light] .editor-status i{background:#3fa96a}
+
+/* Responsive / motion / AI labs */
+html[data-theme=light] .demo-dark{background:var(--l-win);color:var(--l-text);border-color:#dedbe5;box-shadow:0 20px 45px #3a2f6a1c}
+html[data-theme=light] .demo-bar,html[data-theme=light] .demo-foot{background:var(--l-bar);color:var(--l-faint)}
+html[data-theme=light] .demo-bar span:first-child{color:var(--l-text)}
+html[data-theme=light] .demo-foot{border-color:var(--l-line)}
+html[data-theme=light] .lab-controls{border-color:var(--l-line);color:var(--l-soft)}
+html[data-theme=light] .lab-controls strong{color:#1f1d25}
+html[data-theme=light] .lab-controls input,html[data-theme=light] .timeline-lab input{accent-color:var(--l-purple)}
+html[data-theme=light] .device-buttons button,html[data-theme=light] .chat-actions button,html[data-theme=light] .lab-button{background:#efebfa;border-color:#ddd5f3;color:#3b2f6a}
+html[data-theme=light] .device-buttons button:hover,html[data-theme=light] .chat-actions button:hover,html[data-theme=light] .lab-button:hover{background:#e3dbf8}
+html[data-theme=light] .device-buttons button[aria-pressed=true]{background:var(--l-select);border-color:#bfb0f3;color:var(--l-select-ink)}
+html[data-theme=light] .code-block{background:var(--l-panel);color:var(--l-purple)}
+html[data-theme=light] .code-block span{color:#2e64b4}
+html[data-theme=light] .viewport-field,html[data-theme=light] .motion-canvas,html[data-theme=light] .ai-sample{background:var(--l-field)}
+html[data-theme=light] .responsive-screen,html[data-theme=light] .motion-object,html[data-theme=light] .ai-example{background:#fff;box-shadow:0 10px 26px #2b24401a}
+html[data-theme=light] .timeline-controls select{background:#fff;color:var(--l-text);border-color:#dcd9e2}
+html[data-theme=light] .timeline-controls strong{color:var(--l-purple)}
+html[data-theme=light] .time-scale{color:var(--l-faint)}
+html[data-theme=light] .track-line{background:var(--l-panel)}
+html[data-theme=light] .track-line>div{background:#d4c9f8}
+html[data-theme=light] .track-line i{background:var(--l-purple)}
+html[data-theme=light] .chat-answer{background:#fff;border-color:var(--l-line);color:var(--l-soft)}
+html[data-theme=light] .chat-answer strong{color:#1f1d25}
+html[data-theme=light] .chat-answer pre{background:var(--l-panel)}
+html[data-theme=light] .chat-answer del{color:#bf423c}
+html[data-theme=light] .chat-answer ins{color:#2a8653}
+html[data-theme=light] .chat-actions button:disabled{opacity:.5}
+
+/* Tool rail illustrations */
+html[data-theme=light] .rail-illustration{background:var(--l-bar);color:#3a3742}
+html[data-theme=light] .rail-highlight,html[data-theme=light] .code-suggestion{background:var(--l-select);color:#4d35b0}
+html[data-theme=light] .code-art em{color:#aaa6b3}
+html[data-theme=light] .code-art>span{color:#4b4499}
+html[data-theme=light] .flow-art>div{border-color:#d4c9f8;background:#fbfaff}
+html[data-theme=light] .flow-art>span{color:var(--l-faint)}
+html[data-theme=light] .git-art del{background:#fbe5e3;color:#b23d37}
+html[data-theme=light] .git-art ins{background:#e0f3e7;color:#23804b}
+html[data-theme=light] .component-grid>span{border-color:#dcd2f8;background:#fbfaff;color:var(--l-purple)}
+html[data-theme=light] .build-art>span:not(:first-child){color:#2a8653}
+
+/* Learning banner preview card */
+html[data-theme=light] .learning-preview{background:#faf8ff;color:#241c38;border-color:#d9cff5;box-shadow:0 20px 40px #3626501c}
+html[data-theme=light] .learning-preview-header{color:#6d6480}
+html[data-theme=light] .lesson-preview{border-color:#e8e2f6}
+html[data-theme=light] .lesson-preview>span:first-child{color:#7a66b8}
+html[data-theme=light] .lesson-preview small{color:#827a93}
+html[data-theme=light] .lesson-preview.active{background:#efe9ff;border-color:#d6caf8}
+html[data-theme=light] .learning-preview-line{background:#e1d8f8}
+html[data-theme=light] .learning-cover .button{background:#f9f7ff;color:#271d4a}
+html[data-theme=light] .learning-cover .button:hover{background:#fff}
