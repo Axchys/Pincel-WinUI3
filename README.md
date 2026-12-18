@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="#designer"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/botao-recursos-dark.svg"><img src="docs/readme/botao-recursos-light.svg" alt="Ver recursos" height="46"></picture></a>&nbsp;
-  <a href="../../releases"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/botao-versoes-dark.svg"><img src="docs/readme/botao-versoes-light.svg" alt="Versões" height="46"></picture></a>&nbsp;
+  <a href="https://github.com/Axchys/Pincel-WinUI3/releases"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/botao-versoes-dark.svg"><img src="docs/readme/botao-versoes-light.svg" alt="Versões" height="46"></picture></a>&nbsp;
   <a href="https://axchys.com.br/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/botao-site-dark.svg"><img src="docs/readme/botao-site-light.svg" alt="axchys.com.br" height="46"></picture></a>
 </p>
 
@@ -16,7 +16,7 @@
 
 O Pincel abre soluções e projetos WinUI 3, deixa você montar a tela arrastando controles e mantém o código ao lado, sincronizado nos dois sentidos. A interface é inspirada no Blend for Visual Studio, e o app é feito em C# com WinUI 3 e .NET 10.
 
-A versão atual é a **0.5.0-preview.25**, uma prévia para testes. Antes de usar num projeto de trabalho, leia o [estado do projeto](#estado-do-projeto).
+A versão apresentada neste repositório é a **0.6.1**, conforme o [changelog](CHANGELOG.md). Acesse o [site oficial](https://pincel.axchys.com.br/) ou o [Pincel Learning](https://pincel.axchys.com.br/learning.html) para conhecer os recursos e aprender a usar o aplicativo. Antes de usar em um projeto de trabalho, leia o [estado do projeto](#estado-do-projeto).
 
 <br>
 
@@ -86,9 +86,11 @@ Use um modelo no seu computador (Ollama, LM Studio, Foundry Local ou ONNX) ou um
 
 <br>
 
+<a id="instalar"></a>
+
 ### Começar
 
-O Pincel é feito para o Windows 11, em x64 e ARM64 (a versão ARM64 ainda não foi testada num aparelho). As versões publicadas ficam em [Releases](../../releases).
+O Pincel é feito para o Windows 11, em x64 e ARM64. As versões publicadas ficam em [Releases](https://github.com/Axchys/Pincel-WinUI3/releases).
 
 Abra uma solução pelo menu Arquivo ou passe o caminho na linha de comando:
 
@@ -113,10 +115,10 @@ Os relatórios de falha ficam na sua máquina, sem caminhos, nomes de usuário, 
 
 ### Estado do projeto
 
-Esta é uma prévia. Na última validação registrada, as suítes de teste e a compilação x64 passaram, e o app abriu em modo seguro. A abertura normal falhou com o erro `0xC000027B`; se isso acontecer com você, tente `Pincel.exe --safe`. A validação visual completa e a execução em ARM64 ainda estão pendentes.
+De acordo com o registro da versão 0.6.1 no [changelog](CHANGELOG.md), as 35 suítes .NET passaram no Windows ARM64, e o aplicativo abriu, editou e gravou documentos em ARM64 nativo e x64 por emulação. Caso a inicialização normal falhe, tente `Pincel.exe --safe`. Esses resultados são do histórico do aplicativo; este repositório contém o site, não os projetos .NET necessários para repetir essa validação.
 
 <details>
-<summary>Limites conhecidos</summary>
+<summary>Limites registrados na versão 0.5.0-preview.25 (histórico)</summary>
 <br>
 
 - **Visual.** O editor de código não segue o alto contraste do Windows.
@@ -196,27 +198,48 @@ Em **Compilar › Empacotar aplicativo MSIX…**, indique uma pasta de publicaç
 
 </details>
 
-<details>
-<summary>Entender a estrutura do repositório</summary>
-<br>
+### Estrutura do repositório
+
+Este repositório contém o site estático do Pincel e o Pincel Learning. Os instaladores do aplicativo ficam em [Releases](https://github.com/Axchys/Pincel-WinUI3/releases).
 
 ```text
-src/Pincel         aplicativo WinUI 3: janela, painéis, designer e editor
-src/Pincel.Core    núcleo sem interface: XAML, soluções, layout, ícones e serviços
-src/Pincel.AI      assistente: provedores, base de conhecimento, agente e índice
-tests              33 suítes .NET e os testes do editor em Node
-tools              medições, MSIX, ONNX, busca vetorial e ícones
-Exemplos           cartelas com os ícones do Pincel
+index.html             Página oficial do Pincel
+learning.html          Portal Pincel Learning
+assets/
+  css/                 Estilos do site, temas e Learning
+  js/                  Interações, animações e conteúdo das aulas
+  *.svg                Ilustrações e identidade visual
+  *.html               Demonstrações de animação da marca
+  dm-sans.woff2        Fonte local
+  OFL.txt              Licença da fonte
+docs/readme/           Ilustrações do README
+CNAME                  Domínio personalizado do GitHub Pages
+.nojekyll              Publicação estática sem processamento Jekyll
+CHANGELOG.md           Histórico de versões do aplicativo
+LICENSE                Licença do Pincel
+THIRD-PARTY-NOTICES.md Avisos de terceiros
 ```
 
-</details>
+#### Executar o site localmente
+
+Com Python 3 instalado, execute na raiz do repositório:
+
+```bash
+python -m http.server 8000
+```
+
+Abra [http://localhost:8000](http://localhost:8000). Não é necessário instalar dependências do site nem executar uma etapa de compilação.
+
+#### GitHub Pages
+
+Em **Settings › Pages**, use **Deploy from a branch**, selecione `main` e `/ (root)`. O arquivo `CNAME` mantém o domínio personalizado `pincel.axchys.com.br`. Preserve os caminhos públicos de `index.html` e `learning.html`.
 
 <br>
 
 <p align="center"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/rodape-dark.svg"><img src="docs/readme/rodape-light.svg" alt="Tem uma ideia para o Pincel? Conte numa issue, ou veja o que mais estou construindo no meu site." width="100%"></picture></p>
 
 <p align="center">
-  <a href="../../issues"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/botao-issue-dark.svg"><img src="docs/readme/botao-issue-light.svg" alt="Abrir uma issue" height="46"></picture></a>&nbsp;
+  <a href="https://github.com/Axchys/Pincel-WinUI3/issues"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/botao-issue-dark.svg"><img src="docs/readme/botao-issue-light.svg" alt="Abrir uma issue" height="46"></picture></a>&nbsp;
   <a href="https://axchys.com.br/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/botao-site-dark.svg"><img src="docs/readme/botao-site-light.svg" alt="axchys.com.br" height="46"></picture></a>&nbsp;
   <a href="https://www.linkedin.com/in/gustavo-soares-bitencourt/"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/readme/botao-linkedin-dark.svg"><img src="docs/readme/botao-linkedin-light.svg" alt="LinkedIn" height="46"></picture></a>
 </p>

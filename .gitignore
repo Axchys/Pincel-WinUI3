@@ -21,3 +21,27 @@ obj/
 
 # Temporário do Pincel ao salvar (troca atômica)
 *.pincel-tmp
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Dependências e caches de ferramentas web locais
+node_modules/
+.npm/
+.cache/
+.playwright/
+playwright-report/
+test-results/
+
+# Ambiente local e credenciais
+.env
+.env.*
+!.env.example
+*.local
+*.log
+
+# Temporários de edição
+*.swp
+*~
