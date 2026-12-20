@@ -1,0 +1,20 @@
+/* © 2026 Gustavo Bitencourt (Axchys). Licença Pincel de Uso Pessoal e Não Comercial. */
+/* Página 404 do Pincel. Usa as variáveis e os componentes de style.css e light.css. */
+.nf-body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.nf{flex:1;display:grid;align-content:center;justify-items:center;text-align:center;gap:clamp(6px,1.6vh,18px);padding:clamp(8px,2vh,24px) var(--pad) clamp(28px,5vh,56px)}
+.nf-stage{width:min(1240px,100%)}
+.nf-art{display:block;width:100%;height:auto;max-height:clamp(230px,calc(100svh - 372px),600px);overflow:visible;pointer-events:none;user-select:none;stroke:none}   /* style.css põe stroke:currentColor em todo svg */
+.nf-art .digit{fill:var(--ink);font:750 839.3px/1 'DM Sans','Segoe UI',sans-serif;letter-spacing:-53.6px}
+.nf-art .track{stroke:var(--line);stroke-width:114.3}
+.nf-art .shock{fill:none;stroke:var(--accent);stroke-width:10}
+.nf-eyebrow{color:var(--accent);font-size:12px;letter-spacing:.15em;font-weight:700;text-transform:uppercase}
+.nf h1{font-size:clamp(34px,5.2vw,68px);line-height:1;letter-spacing:-.065em;font-weight:650;margin:10px 0 14px}
+.nf p{color:var(--muted);max-width:480px;line-height:1.6;margin:0 auto 26px;font-size:clamp(15px,1.4vw,18px)}
+.nf-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.nf .button{min-height:50px}
+.nf .outline{background:none;border:1px solid var(--line);color:var(--ink)}
+.nf .outline:hover{background:var(--surface)}
+.nf .button svg{width:18px;height:18px}
+.nf-body .footer{width:100%}
+@media(max-width:760px){.nf-art{max-height:none}.nf{padding-top:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
